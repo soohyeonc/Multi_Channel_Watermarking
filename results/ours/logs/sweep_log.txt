@@ -1,0 +1,107 @@
+=== parallel sweep started: Mon Apr 13 22:51:21 +08 2026 ===
+jobs queued: 35  workers: 12
+compact 2 data_reranged/D32.json
+compact 4 data_reranged/D32.json
+compact 8 data_reranged/D32.json
+rs16 2 data_reranged/D32.json
+rs16 4 data_reranged/D32.json
+compact 2 data_reranged/D40.json
+compact 4 data_reranged/D40.json
+compact 8 data_reranged/D40.json
+rs16 2 data_reranged/D40.json
+rs16 4 data_reranged/D40.json
+compact 2 data_reranged/D56.json
+compact 4 data_reranged/D56.json
+compact 8 data_reranged/D56.json
+rs16 2 data_reranged/D56.json
+rs16 4 data_reranged/D56.json
+compact 2 data_reranged/D88.json
+compact 4 data_reranged/D88.json
+compact 8 data_reranged/D88.json
+rs16 2 data_reranged/D88.json
+rs16 4 data_reranged/D88.json
+compact 2 data_reranged/D152.json
+compact 4 data_reranged/D152.json
+compact 8 data_reranged/D152.json
+rs16 2 data_reranged/D152.json
+rs16 4 data_reranged/D152.json
+compact 2 data/gpt41_matched.json
+compact 4 data/gpt41_matched.json
+compact 8 data/gpt41_matched.json
+rs16 2 data/gpt41_matched.json
+rs16 4 data/gpt41_matched.json
+compact 2 data/llama4_matched.json
+compact 4 data/llama4_matched.json
+compact 8 data/llama4_matched.json
+rs16 2 data/llama4_matched.json
+rs16 4 data/llama4_matched.json
+
+xargs: warning: options --max-lines and --replace/-I/-i are mutually exclusive, ignoring previous --max-lines value
+skip   compact_t2_D32 (already done)
+start  compact_t4_D32
+skip   compact_t2_D40 (already done)
+start  rs16_t2_D32
+start  compact_t4_D40
+start  compact_t8_D32
+start  rs16_t4_D32
+start  compact_t8_D40
+start  rs16_t2_D40
+skip   compact_t2_D56 (already done)
+start  rs16_t4_D40
+start  compact_t8_D56
+start  compact_t4_D56
+start  rs16_t4_D56
+start  rs16_t2_D56
+done   compact_t4_D40  no_attack=100.0%  80s
+skip   compact_t2_D88 (already done)
+start  compact_t4_D88
+done   rs16_t2_D40  no_attack=100.0%  91s
+start  compact_t8_D88
+done   compact_t4_D56  no_attack=100.0%  131s
+start  rs16_t2_D88
+done   rs16_t2_D56  no_attack=100.0%  134s
+start  rs16_t4_D88
+done   compact_t8_D56  no_attack=100.0%  136s
+start  compact_t2_D152
+done   rs16_t4_D56  no_attack=100.0%  145s
+start  compact_t4_D152
+done   compact_t8_D32  no_attack=N/A  226s
+start  compact_t8_D152
+done   rs16_t4_D32  no_attack=N/A  227s
+start  rs16_t2_D152
+done   rs16_t2_D32  no_attack=N/A  227s
+start  rs16_t4_D152
+done   compact_t4_D32  no_attack=N/A  231s
+start  compact_t2_gpt41_matched
+done   rs16_t4_D40  no_attack=N/A  303s
+start  compact_t4_gpt41_matched
+done   compact_t8_D40  no_attack=N/A  306s
+start  compact_t8_gpt41_matched
+done   compact_t4_D88  no_attack=100.0%  306s
+start  rs16_t2_gpt41_matched
+done   compact_t8_D88  no_attack=100.0%  308s
+start  rs16_t4_gpt41_matched
+done   rs16_t2_D88  no_attack=100.0%  306s
+start  compact_t2_llama4_matched
+done   rs16_t4_D88  no_attack=100.0%  306s
+start  compact_t4_llama4_matched
+done   compact_t2_gpt41_matched  no_attack=100.0%  251s
+start  compact_t8_llama4_matched
+done   compact_t8_gpt41_matched  no_attack=100.0%  232s
+start  rs16_t2_llama4_matched
+done   compact_t8_llama4_matched  no_attack=100.0%  59s
+start  rs16_t4_llama4_matched
+done   compact_t4_llama4_matched  no_attack=100.0%  101s
+done   compact_t2_llama4_matched  no_attack=100.0%  117s
+done   compact_t4_gpt41_matched  no_attack=100.0%  255s
+done   rs16_t4_llama4_matched  no_attack=100.0%  54s
+done   rs16_t2_llama4_matched  no_attack=100.0%  68s
+done   rs16_t2_gpt41_matched  no_attack=100.0%  228s
+done   rs16_t4_gpt41_matched  no_attack=100.0%  215s
+done   compact_t2_D152  no_attack=100.0%  896s
+done   compact_t4_D152  no_attack=100.0%  894s
+done   rs16_t2_D152  no_attack=100.0%  847s
+done   rs16_t4_D152  no_attack=100.0%  852s
+done   compact_t8_D152  no_attack=100.0%  861s
+
+=== sweep finished: Mon Apr 13 23:09:28 +08 2026 ===

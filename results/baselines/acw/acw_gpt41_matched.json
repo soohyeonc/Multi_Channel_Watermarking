@@ -1,0 +1,69 @@
+{
+  "dataset": "data/gpt41_matched.json",
+  "n": 250,
+  "fp_plain": 2,
+  "fp_plain_rate": 0.008,
+  "results": {
+    "no_attack": {
+      "ok": 249,
+      "n": 250,
+      "acc": 0.996
+    },
+    "rename_2": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "rename_4": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "rename_8": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "aug_assign": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "compare_dir": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "equality_dir": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "list_comp": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "ternary": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "operand_order": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "empty_coll": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    },
+    "none_check": {
+      "ok": 0,
+      "n": 250,
+      "acc": 0.0
+    }
+  },
+  "total_seconds": 13332.562727451324
+}

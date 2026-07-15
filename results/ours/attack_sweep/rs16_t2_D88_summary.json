@@ -1,0 +1,112 @@
+{
+  "config": {
+    "data": "data_reranged/D88.json",
+    "t": 2,
+    "samples": 250,
+    "out": "results/sweep/",
+    "prefix": "rs16_t2_D88",
+    "no_llm": true,
+    "llm_cache": null,
+    "llm_model": "gpt-4.1",
+    "msg_chars": 4,
+    "bits_per_char": 6,
+    "channels": null,
+    "fixed_capacity": false,
+    "code": "rs16"
+  },
+  "total": 250,
+  "errors": 1,
+  "n_scanned": 268,
+  "coverage_mc": 1.0,
+  "coverage_orig": 0.9552238805970149,
+  "advantage": 0.04477611940298507,
+  "avg_vars": 32.8,
+  "avg_struct": 36.1,
+  "avg_total_bits": 101.8,
+  "avg_per_channel": {
+    "aug_assign": 4.2,
+    "compare_dir": 5.5,
+    "equality_dir": 6.7,
+    "list_comp": 1.7,
+    "ternary": 0.3,
+    "operand_order": 15.5,
+    "empty_coll": 1.8,
+    "none_check": 0.4
+  },
+  "mc_results": {
+    "no_attack": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_2": {
+      "ok": 249,
+      "fail": 1
+    },
+    "rename_4": {
+      "ok": 249,
+      "fail": 1
+    },
+    "rename_8": {
+      "ok": 249,
+      "fail": 1
+    },
+    "rename_16": {
+      "ok": 236,
+      "fail": 2
+    },
+    "rename_32": {
+      "ok": 86,
+      "fail": 57
+    },
+    "aug_assign": {
+      "ok": 158,
+      "fail": 92
+    },
+    "compare_dir": {
+      "ok": 136,
+      "fail": 114
+    },
+    "equality_dir": {
+      "ok": 114,
+      "fail": 136
+    },
+    "list_comp": {
+      "ok": 185,
+      "fail": 65
+    },
+    "ternary": {
+      "ok": 240,
+      "fail": 10
+    },
+    "operand_order": {
+      "ok": 21,
+      "fail": 229
+    },
+    "empty_coll": {
+      "ok": 184,
+      "fail": 66
+    },
+    "none_check": {
+      "ok": 244,
+      "fail": 6
+    }
+  },
+  "orig_results": {
+    "no_attack": {
+      "ok": 235,
+      "fail": 3
+    },
+    "rename_2": {
+      "ok": 236,
+      "fail": 2
+    },
+    "rename_4": {
+      "ok": 237,
+      "fail": 1
+    },
+    "rename_8": {
+      "ok": 160,
+      "fail": 78
+    }
+  }
+}

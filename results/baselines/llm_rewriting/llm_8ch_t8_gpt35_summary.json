@@ -1,0 +1,113 @@
+{
+  "config": {
+    "data": "data/t8.json",
+    "t": 8,
+    "samples": 250,
+    "out": "results",
+    "prefix": "llm_8ch_t8_gpt35",
+    "no_llm": false,
+    "llm_cache": "data/LLM/new_8ch_t8_gpt35.json",
+    "llm_model": "gpt-3.5-turbo",
+    "msg_chars": 4,
+    "bits_per_char": 6
+  },
+  "total": 250,
+  "errors": 1,
+  "n_scanned": 251,
+  "coverage_mc": 1.0,
+  "coverage_orig": 0.900398406374502,
+  "advantage": 0.099601593625498,
+  "avg_vars": 36.4,
+  "avg_struct": 29.2,
+  "avg_total_bits": 102.0,
+  "avg_per_channel": {
+    "aug_assign": 4.0,
+    "compare_dir": 5.4,
+    "equality_dir": 4.7,
+    "list_comp": 1.7,
+    "ternary": 0.3,
+    "operand_order": 11.2,
+    "empty_coll": 1.7,
+    "none_check": 0.3
+  },
+  "mc_results": {
+    "no_attack": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_2": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_4": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_8": {
+      "ok": 249,
+      "fail": 1
+    },
+    "aug_assign": {
+      "ok": 242,
+      "fail": 8
+    },
+    "compare_dir": {
+      "ok": 244,
+      "fail": 6
+    },
+    "equality_dir": {
+      "ok": 239,
+      "fail": 11
+    },
+    "list_comp": {
+      "ok": 249,
+      "fail": 1
+    },
+    "ternary": {
+      "ok": 249,
+      "fail": 1
+    },
+    "operand_order": {
+      "ok": 230,
+      "fail": 20
+    },
+    "empty_coll": {
+      "ok": 250,
+      "fail": 0
+    },
+    "none_check": {
+      "ok": 250,
+      "fail": 0
+    },
+    "struct_all": {
+      "ok": 225,
+      "fail": 25
+    },
+    "combine_all": {
+      "ok": 179,
+      "fail": 71
+    },
+    "llm_refactor": {
+      "ok": 82,
+      "fail": 168
+    }
+  },
+  "orig_results": {
+    "no_attack": {
+      "ok": 219,
+      "fail": 6
+    },
+    "rename_2": {
+      "ok": 221,
+      "fail": 4
+    },
+    "rename_4": {
+      "ok": 221,
+      "fail": 4
+    },
+    "rename_8": {
+      "ok": 222,
+      "fail": 3
+    }
+  }
+}

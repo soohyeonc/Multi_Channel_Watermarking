@@ -1,0 +1,113 @@
+{
+  "config": {
+    "data": "data/t8.json",
+    "t": 8,
+    "samples": 250,
+    "out": "results",
+    "prefix": "llm_8ch_t8_qwen25",
+    "no_llm": false,
+    "llm_cache": "data/LLM/new_8ch_t8_qwen25.json",
+    "llm_model": "qwen2.5-coder:32b",
+    "msg_chars": 4,
+    "bits_per_char": 6
+  },
+  "total": 250,
+  "errors": 5,
+  "n_scanned": 255,
+  "coverage_mc": 1.0,
+  "coverage_orig": 0.9019607843137255,
+  "advantage": 0.09803921568627451,
+  "avg_vars": 36.4,
+  "avg_struct": 29.0,
+  "avg_total_bits": 101.9,
+  "avg_per_channel": {
+    "aug_assign": 4.0,
+    "compare_dir": 5.4,
+    "equality_dir": 4.6,
+    "list_comp": 1.6,
+    "ternary": 0.3,
+    "operand_order": 11.2,
+    "empty_coll": 1.6,
+    "none_check": 0.3
+  },
+  "mc_results": {
+    "no_attack": {
+      "ok": 253,
+      "fail": 0
+    },
+    "rename_2": {
+      "ok": 253,
+      "fail": 0
+    },
+    "rename_4": {
+      "ok": 253,
+      "fail": 0
+    },
+    "rename_8": {
+      "ok": 252,
+      "fail": 1
+    },
+    "aug_assign": {
+      "ok": 245,
+      "fail": 8
+    },
+    "compare_dir": {
+      "ok": 247,
+      "fail": 6
+    },
+    "equality_dir": {
+      "ok": 242,
+      "fail": 11
+    },
+    "list_comp": {
+      "ok": 252,
+      "fail": 1
+    },
+    "ternary": {
+      "ok": 252,
+      "fail": 1
+    },
+    "operand_order": {
+      "ok": 233,
+      "fail": 20
+    },
+    "empty_coll": {
+      "ok": 253,
+      "fail": 0
+    },
+    "none_check": {
+      "ok": 253,
+      "fail": 0
+    },
+    "struct_all": {
+      "ok": 228,
+      "fail": 25
+    },
+    "combine_all": {
+      "ok": 182,
+      "fail": 71
+    },
+    "llm_refactor": {
+      "ok": 1,
+      "fail": 249
+    }
+  },
+  "orig_results": {
+    "no_attack": {
+      "ok": 219,
+      "fail": 6
+    },
+    "rename_2": {
+      "ok": 221,
+      "fail": 4
+    },
+    "rename_4": {
+      "ok": 221,
+      "fail": 4
+    },
+    "rename_8": {
+      "ok": 222,
+      "fail": 3
+    }
+  }
+}

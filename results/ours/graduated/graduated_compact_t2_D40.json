@@ -1,0 +1,90 @@
+{
+  "config": {
+    "data": "data_reranged/D40.json",
+    "code": "compact",
+    "t": 2,
+    "samples": 250,
+    "seed": 42
+  },
+  "percentages": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "rows": [
+    {
+      "pct": 0,
+      "accuracy": 100.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 10,
+      "accuracy": 20.4,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 20,
+      "accuracy": 0.4,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 30,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 40,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 50,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 60,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 70,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 80,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 90,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    },
+    {
+      "pct": 100,
+      "accuracy": 0.0,
+      "tested": 250,
+      "avg_sites": 27.688
+    }
+  ]
+}

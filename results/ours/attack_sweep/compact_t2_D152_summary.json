@@ -1,0 +1,112 @@
+{
+  "config": {
+    "data": "data_reranged/D152.json",
+    "t": 2,
+    "samples": 250,
+    "out": "results/sweep/",
+    "prefix": "compact_t2_D152",
+    "no_llm": true,
+    "llm_cache": null,
+    "llm_model": "gpt-4.1",
+    "msg_chars": 4,
+    "bits_per_char": 6,
+    "channels": null,
+    "fixed_capacity": false,
+    "code": "compact"
+  },
+  "total": 250,
+  "errors": 12,
+  "n_scanned": 262,
+  "coverage_mc": 1.0,
+  "coverage_orig": 0.9885496183206107,
+  "advantage": 0.011450381679389313,
+  "avg_vars": 62.9,
+  "avg_struct": 76.0,
+  "avg_total_bits": 201.8,
+  "avg_per_channel": {
+    "aug_assign": 10.6,
+    "compare_dir": 14.0,
+    "equality_dir": 15.5,
+    "list_comp": 2.9,
+    "ternary": 1.1,
+    "operand_order": 29.1,
+    "empty_coll": 2.6,
+    "none_check": 0.2
+  },
+  "mc_results": {
+    "no_attack": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_2": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_4": {
+      "ok": 250,
+      "fail": 0
+    },
+    "rename_8": {
+      "ok": 249,
+      "fail": 1
+    },
+    "rename_16": {
+      "ok": 247,
+      "fail": 0
+    },
+    "rename_32": {
+      "ok": 225,
+      "fail": 0
+    },
+    "aug_assign": {
+      "ok": 245,
+      "fail": 5
+    },
+    "compare_dir": {
+      "ok": 247,
+      "fail": 3
+    },
+    "equality_dir": {
+      "ok": 240,
+      "fail": 10
+    },
+    "list_comp": {
+      "ok": 250,
+      "fail": 0
+    },
+    "ternary": {
+      "ok": 250,
+      "fail": 0
+    },
+    "operand_order": {
+      "ok": 204,
+      "fail": 46
+    },
+    "empty_coll": {
+      "ok": 250,
+      "fail": 0
+    },
+    "none_check": {
+      "ok": 250,
+      "fail": 0
+    }
+  },
+  "orig_results": {
+    "no_attack": {
+      "ok": 232,
+      "fail": 15
+    },
+    "rename_2": {
+      "ok": 245,
+      "fail": 2
+    },
+    "rename_4": {
+      "ok": 245,
+      "fail": 2
+    },
+    "rename_8": {
+      "ok": 193,
+      "fail": 54
+    }
+  }
+}

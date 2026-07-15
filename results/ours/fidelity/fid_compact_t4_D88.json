@@ -1,0 +1,21 @@
+{
+  "config": {
+    "data": "data_reranged/D88.json",
+    "t": 4,
+    "code": "compact",
+    "out": "results/sweep/",
+    "prefix": "fid_compact_t4_D88",
+    "msg_chars": 4,
+    "bits_per_char": 6
+  },
+  "dataset_size": 1419,
+  "input_invalid": 0,
+  "capacity_skipped": 0,
+  "embed_errors": 35,
+  "watermarked": 1384,
+  "ast_validity": {
+    "ok": 1384,
+    "fail": 0,
+    "rate": 1.0
+  }
+}

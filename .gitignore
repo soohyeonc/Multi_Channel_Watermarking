@@ -1,0 +1,31 @@
+# Large eval output files (50MB+ each)
+results/**/*_code.json
+results/*_code.json
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Model checkpoints (large binary files)
+ckpts/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Paper: push only compiled PDFs, not the source
+paper/**
+!paper/
+!paper/**/
+!paper/**/*.pdf
+
+# Internal working directory (not pushed to public repo)
+etc/

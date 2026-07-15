@@ -1,0 +1,24 @@
+{
+  "config": {
+    "data": "data_reranged/D88.json",
+    "t": 2,
+    "code": "compact",
+    "samples": 1000000000,
+    "out": "results/sweep/",
+    "prefix": "fpr_compact_t2_D88",
+    "msg_chars": 4,
+    "bits_per_char": 6,
+    "wrong_key_seed": 999
+  },
+  "n_skipped": 35,
+  "false_positive_plain": {
+    "n": 1384,
+    "fp": 0,
+    "rate": 0.0
+  },
+  "false_positive_wrong_key": {
+    "n": 1384,
+    "fp": 0,
+    "rate": 0.0
+  }
+}
