@@ -32,59 +32,59 @@
   },
   "mc_results": {
     "no_attack": {
-      "ok": 253,
+      "ok": 250,
       "fail": 0
     },
     "rename_2": {
-      "ok": 253,
+      "ok": 250,
       "fail": 0
     },
     "rename_4": {
-      "ok": 253,
+      "ok": 250,
       "fail": 0
     },
     "rename_8": {
-      "ok": 252,
+      "ok": 249,
       "fail": 1
     },
     "aug_assign": {
-      "ok": 245,
+      "ok": 242,
       "fail": 8
     },
     "compare_dir": {
-      "ok": 247,
+      "ok": 244,
       "fail": 6
     },
     "equality_dir": {
-      "ok": 242,
+      "ok": 239,
       "fail": 11
     },
     "list_comp": {
-      "ok": 252,
+      "ok": 249,
       "fail": 1
     },
     "ternary": {
-      "ok": 252,
+      "ok": 249,
       "fail": 1
     },
     "operand_order": {
-      "ok": 233,
+      "ok": 230,
       "fail": 20
     },
     "empty_coll": {
-      "ok": 253,
+      "ok": 250,
       "fail": 0
     },
     "none_check": {
-      "ok": 253,
+      "ok": 250,
       "fail": 0
     },
     "struct_all": {
-      "ok": 228,
+      "ok": 225,
       "fail": 25
     },
     "combine_all": {
-      "ok": 182,
+      "ok": 179,
       "fail": 71
     },
     "llm_refactor": {

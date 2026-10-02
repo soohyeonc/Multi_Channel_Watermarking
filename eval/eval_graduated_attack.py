@@ -17,7 +17,9 @@ Usage:
 """
 
 import sys, os, json, random, copy
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.ecc import experiment_key
 
 from core.watermarker_mc import (
     MultiChannelWatermarker, _build_unified_pool,
@@ -132,10 +134,11 @@ def main():
     parser.add_argument('--data', type=str, required=True,
                         help='Dataset JSON path')
     parser.add_argument('--code', choices=['compact', 'rs16'], default='compact')
+    parser.add_argument('--curve', choices=['legacy', 'secp256k1'], default='legacy')
     parser.add_argument('--prefix', type=str, default=None,
                         help='Output filename prefix (default: graduated_<code>_t<t>_<dataset>)')
     parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--out', type=str, default='results/sweep')
+    parser.add_argument('--out', type=str, default='run_outputs/graduated')
     args = parser.parse_args()
 
     percentages = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
@@ -156,7 +159,8 @@ def main():
     all_results = {}
 
     for t in t_values:
-        wm = MultiChannelWatermarker(t=t, msg_chars=4, bits_per_char=6, code=args.code)
+        wm = MultiChannelWatermarker(t=t, msg_chars=4, bits_per_char=6, code=args.code,
+                                     key=experiment_key(args.curve))
 
         with open(args.data) as f:
             data = json.load(f)
@@ -254,7 +258,7 @@ def main():
     json_path = os.path.join(args.out, f'{prefix}.json')
     json_results = {
         'config': {'data': args.data, 'code': args.code, 't': args.t,
-                   'samples': args.samples, 'seed': args.seed},
+                   'samples': args.samples, 'seed': args.seed, 'curve': args.curve},
         'percentages': percentages,
         'rows': [
             {'pct': pct, 'accuracy': all_results.get((args.t, pct), (0, 0, 0))[0],

@@ -1,13 +1,2 @@
-# Core system (eval/evaluation_mc_codenet.py, core/*) requires only Python 3.10+ stdlib.
-
-# LLM rewriting attack (eval/attack_llm.py + evaluation_mc_codenet.py --llm-model)
-openai>=1.0
-
-# SrcMarker-Py baseline (baselines/srcmarker_python_v3.py, srcmarker_fpr.py)
-torch>=2.0
-
-# ACW baseline (baselines/acw_baseline_full.py) — tree-sitter-based Sourcery transforms
-tree_sitter>=0.21
-
-# Dataset prep for SrcMarker-Py training (baselines/prepare_srcmarker_train.py)
-datasets>=2.14        # HuggingFace datasets (downloads CodeSearchNet-Python)
+# Python 3.10.20. The core, offline replay, and result validator use only stdlib.
+# Optional workflows have separate pinned requirement files.

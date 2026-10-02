@@ -1,0 +1,57 @@
+{
+  "python": "3.12.14",
+  "status": "PASS",
+  "rows": 1624,
+  "checks": 19488,
+  "results": [
+    {
+      "dataset": "D32",
+      "attempted": 250,
+      "rows": 216,
+      "checks": 2592,
+      "mismatches": []
+    },
+    {
+      "dataset": "D40",
+      "attempted": 250,
+      "rows": 231,
+      "checks": 2772,
+      "mismatches": []
+    },
+    {
+      "dataset": "D56",
+      "attempted": 250,
+      "rows": 229,
+      "checks": 2748,
+      "mismatches": []
+    },
+    {
+      "dataset": "D88",
+      "attempted": 250,
+      "rows": 234,
+      "checks": 2808,
+      "mismatches": []
+    },
+    {
+      "dataset": "D152",
+      "attempted": 250,
+      "rows": 237,
+      "checks": 2844,
+      "mismatches": []
+    },
+    {
+      "dataset": "gpt41_matched",
+      "attempted": 250,
+      "rows": 241,
+      "checks": 2892,
+      "mismatches": []
+    },
+    {
+      "dataset": "llama4_matched",
+      "attempted": 250,
+      "rows": 236,
+      "checks": 2832,
+      "mismatches": []
+    }
+  ]
+}

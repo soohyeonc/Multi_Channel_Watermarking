@@ -1,0 +1,5 @@
+-r requirements-srcmarker.txt
+transformers==4.46.3
+numpy==2.2.6
+scikit-learn==1.7.2
+evalplus==0.3.1

@@ -24,8 +24,8 @@ def encode_ids(src, vocab, max_len, device):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--ckpt', default='ckpts/srcmarker_v3/best.pt')
-    p.add_argument('--data', default='data_reranged/D32.json')
+    p.add_argument('--ckpt', default='artifacts/srcmarker_v3/best.pt')
+    p.add_argument('--data', default='data/D32.json')
     p.add_argument('--samples', type=int, default=1000)
     p.add_argument('--max_len', type=int, default=256)
     p.add_argument('--seed', type=int, default=42)
@@ -33,7 +33,7 @@ def main():
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f'device: {device}', flush=True)
-    ckpt = torch.load(args.ckpt, map_location=device)
+    ckpt = torch.load(args.ckpt, map_location=device, weights_only=True)
     ck_args = ckpt['args']
     vocab = Vocab()
     vocab.load(str(Path(args.ckpt).parent / 'vocab.json'))

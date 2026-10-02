@@ -1,278 +1,169 @@
 # Multi-Channel Spread-Spectrum Code Watermarking
 
-Post-hoc, training-free watermarking for LLM-generated Python code. Embeds a **24-bit model identifier** into both **variable-naming conventions** (4 styles × 2 bits per variable) and **8 structural code patterns** (1 bit per site), recovered via **two-layer error correction** (spread-spectrum majority voting + algebraic code). Runs entirely from AST analysis — no model access, no GPU, no training data.
+Research implementation of post-hoc watermarking for Python code. The core embeds a 24-bit identifier through variable naming and eight structural transformations, then recovers it with spread-spectrum voting and an error-correcting code. Embedding and detection use Python's standard library and require no model access or training.
 
-- Embed: < 150 ms · Detect: < 50 ms
-- Payload: 24 bits (≈ 16.7 M unique IDs)
-- False-positive rate: 0 / 1,750 (theoretical bound $1/2^{24}$)
-- 100% no-attack accuracy across 7 datasets × 250 files = 1,750 watermarked files
+This release includes frozen evaluation datasets, per-file observations, LLM rewrite caches, and the SrcMarker-Py checkpoint. Start with the offline checks below. [Validation status](docs/RELEASE_VALIDATION.md) distinguishes completed checks from experiments that require external services or fresh training.
 
-## Repo layout
+The experiments use two assignment profiles. The main sweeps use `coverage`, which fills uncovered codeword bits first. The LLM sweeps use `uniform_legacy`, a reconstructed compatibility rule that distributes structural votes over all codeword bits. Both profiles are explicit in the replay tools. The LLM rule reproduces all 1,250 cached inputs byte for byte and all 18,750 recorded attack outcomes. This verifies the released cohorts; it does not identify a missing original source-code revision.
 
-```
-core/                      Library
-  watermarker_mc.py           — primary multi-channel embed/detect
-  rs_gf16.py                  — Reed-Solomon over GF(2^4), provable MDS (code='rs16')
-  reed_solomon.py             — compact random binary linear code (code='compact')
-  ast_utils.py                — variable extraction, convention detection, renaming
-  channels.py                 — 8 structural channels + parallel tree walker
-  ecc.py                      — keyed Fisher-Yates seeded by a secp256k1 point sequence
-  message.py                  — 24-bit identifier ↔ symbol packing
+## Install and check
 
-eval/                      Evaluation scripts (our system)
-  evaluation_mc_codenet.py     — main attack sweep (14 attacks, both code modes)
-  eval_graduated_attack.py     — graduated per-site corruption
-  experiment_fidelity.py       — AST-validity on full datasets
-  experiment_false_positive.py — FPR: plain + wrong-key
-  experiment_timing.py         — embed/detect ms
-  attack_llm.py                — pre-cache LLM-rewriting attack (API-backed)
-
-baselines/                 Reproducible prior-work reimplementations (see baselines/README.md)
-  ACW/
-    acw_baseline_full.py      — ACW (Sourcery-based post-hoc watermark)
-    ACW_settings.md           — parameters and deviations
-  SrcMarker/
-    srcmarker_python_v3.py    — SrcMarker-Py (BiGRU 4-bit neural watermark)
-    srcmarker_fpr.py          — empirical FPR measurement on unwatermarked code
-    prepare_srcmarker_train.py — downloads + filters CodeSearchNet-Python for training
-    tree_sitter_compat.py     — legacy Java tree-sitter shim (unused by the Python port)
-    SrcMarker_settings.md     — parameters, training, Python-port deviations
-  STONE/
-    STONE_settings.md         — parameters + the three implementation fixes
-                                  (STONE source lives outside the repo)
-
-data/                      Disjoint capacity-bucketed CodeNet datasets
-  D32.json, D40.json, D56.json, D88.json, D152.json
-  llm_generated/
-    gpt41_matched.json, llama4_matched.json
-
-results/                   Paper-ready results (summary JSON + per-file CSV)
-  RESULTS_MANIFEST.md         — maps every paper table to its backing result file
-  disjoint_summary.md         — authoritative narrative summary
-  ours/
-    attack_sweep/             — compact/rs16 × t × dataset × attack
-    graduated/                — graduated per-site corruption
-    fpr/                      — false positive rate per config
-    fidelity/                 — AST validity per config
-    timing.json               — embed/detect ms
-  baselines/
-    acw/                      — ACW attack results per dataset
-    srcmarker/                — SrcMarker-Py attack results per dataset
-    llm_rewriting/            — LLM-as-attacker rewriting attack (5 attacker models)
-
-paper/                     LaTeX source and compiled PDF
-  ccs_main.tex, ccs_main.pdf — current CCS submission
-  references.bib, acmart.cls
-  figures/                   — overview.pdf, voting.pdf (rendered from PowerPoint)
-```
-
-## Install
+Run commands from the repository root. Use Python 3.12.14 for historical reproduction. Python's AST unparsing differs across versions and changes SrcMarker inputs and LLM cache bindings.
 
 ```bash
-pip install -r requirements.txt    # openai (LLM attack) + torch (SrcMarker-Py)
+conda env create -f environment.yml
+conda activate multi_channel_watermarking
+python scripts/validate_release.py --smoke
+python -m unittest discover -s tests -v
+python scripts/replay_results.py --samples 10
 ```
 
-Core system needs only Python ≥ 3.10 (`ast`, standard library). `torch` is required only to train/evaluate the SrcMarker-Py baseline. `openai` is required only for the LLM-rewriting attack.
+The validator checks SHA-256 hashes, dataset disjointness, JSON/CSV counter agreement, stored STONE score aggregation, and seven offline entry points. The replay command regenerates watermarks and attacks for ten **saved D32 cohort rows**, then checks each recorded multi-channel outcome. It needs no API key, GPU, or third-party Python package. A successful replay exits with status zero and writes a report to `run_outputs/replay.json`.
 
----
-
-## Reproducing the paper
-
-Every paper table is traceable to a result file — see [`results/RESULTS_MANIFEST.md`](results/RESULTS_MANIFEST.md). The sections below give the exact commands that produced those files.
-
-### 1. No-attack + rename + structural attack sweep (Tables 5, 7, 9, 10)
-
-Evaluates every attack (`no_attack`, `rename_{2,4,8,16,32}`, 8 structural channels) for a given (code, $t$, dataset).
+For full core and cached LLM replay, omit the sample cap and select all configurations. `--workers` controls independent CPU processes.
 
 ```bash
-# Our system on all 5 disjoint CodeNet datasets × (compact t=2/4/8, rs16 t=2/4)
-#   — 19 configurations total. One example below; see Appendix Table 21 for the matrix.
-python3 eval/evaluation_mc_codenet.py \
-  --data data/D32.json --t 2 --code compact --samples 250 --no-llm \
-  --out results/ours/attack_sweep/ --prefix compact_t2_D32
-
-python3 eval/evaluation_mc_codenet.py \
-  --data data/D40.json --t 2 --code rs16 --samples 250 --no-llm \
-  --out results/ours/attack_sweep/ --prefix rs16_t2_D40
-
-# LLM-matched datasets (Table 12 + Appendix 22)
-python3 eval/evaluation_mc_codenet.py \
-  --data data/llm_generated/gpt41_matched.json --t 2 --code compact \
-  --samples 250 --no-llm --out results/ours/attack_sweep/ --prefix compact_t2_gpt41_matched
-
-python3 eval/evaluation_mc_codenet.py \
-  --data data/llm_generated/llama4_matched.json --t 2 --code compact \
-  --samples 250 --no-llm --out results/ours/attack_sweep/ --prefix compact_t2_llama4_matched
+python scripts/replay_results.py --all --workers 8 \
+  --out run_outputs/full_replay.json
 ```
 
-Outputs:
-- `<prefix>_summary.json` — aggregate accuracy per attack (the paper's numbers come from here)
-- `<prefix>_results.csv` — per-file per-attack success/failure
-- `<prefix>_code.json` — original + watermarked source (gitignored; 50 MB+ per config)
+`PASS` means the selected outcomes match and no historical cache input differences were found. `PASS_WITH_CACHE_INPUT_DIFFERENCES` means outcome replay matched but historical cached inputs differ from regenerated watermarks. This status is not an end-to-end pipeline reproduction claim. `FAIL` means at least one outcome or execution check differed.
 
-### 2. Graduated per-site corruption (Table 11)
-
-Randomly flips 0%, 10%, 20%, …, 50% of individual embedding sites and reports detection accuracy.
+Optional dependencies are separated by baseline. The combined Linux CPU environment is frozen in [requirements-lock.txt](requirements-lock.txt). Install only what you need, or install that lock for all optional packages. GPU generation and training need an appropriate GPU-enabled PyTorch build instead of the CPU wheel.
 
 ```bash
-# Run for each D32–D152 at compact t=2 (the paper configuration)
-for DS in D32 D40 D56 D88 D152; do
-  python3 eval/eval_graduated_attack.py \
-    --data data/${DS}.json --t 2 --code compact --samples 250 \
-    --out results/ours/graduated/ --prefix graduated_compact_t2_${DS}
-done
+python -m pip install -r requirements-srcmarker.txt
+# Other options: requirements-llm.txt, requirements-stone.txt, requirements-acw.txt
 ```
 
-### 3. False positive rate (Table 4, combined with fidelity)
+## What the archived results measure
 
-Scans every file in the dataset (`--samples` is an upper bound) and checks:
-(a) detection on unmodified code with the correct key, and
-(b) detection on watermarked code with a different key.
+- The historical experiment key is `--curve legacy`, using GF(127), `a=2`, `b=7`, `G=(2,107)`, and `K=7`. The library default remains secp256k1. Selecting secp256k1 produces a different experiment and must not be compared as an exact replay of the historical scores. The legacy curve has order 101 and is not a deployment security key.
+- The main sweeps use `--assignment coverage`. Archived LLM sweeps use `--assignment uniform_legacy`. Report LLM results with that profile rather than attributing them to the default assignment rule. The automatic replay selects the appropriate profile for each result family.
+- Attack accuracy is exact recovery of the target label `gpt4`. The main evaluator keeps sampling until clean embedding and decoding succeed. Its 100% no-attack accuracy is therefore conditional on cohort admission, not a success rate over every input program.
+- FPR files measure decoding to the particular target `gpt4`, with a separate denominator for each configuration. For example, `compact_t2_D32` records 0/11,023 on plain inputs and 0/11,023 under the wrong key. This is not a measured any-label false-positive rate or a calibrated universal bound.
+- Fidelity checks Python AST parsing. It does not establish functional equivalence or test-suite correctness.
+- `compact` is the compact binary linear code; `rs16` is Reed-Solomon over GF(16). Their redundancy and erasure properties differ.
+- Two historical aggregate JSON files included observations absent from their finalized CSVs. [corrections.json](results/corrections.json) records the reconciled counts; originals are retained in `results/legacy/`. No archived per-file outcome was changed.
+
+Use [the results manifest](results/RESULTS_MANIFEST.md) to locate evidence and [the results summary](results/disjoint_summary.md) for exact counts. Paper table numbers are not used as identifiers because no versioned manuscript is bundled in this release.
+
+## Run a new core evaluation
+
+These commands write to `run_outputs/`, leaving the archived evidence intact. A new evaluator run samples according to its admission rules; `scripts/replay_results.py` instead uses the exact archived CSV cohort.
 
 ```bash
-for DS in D32 D40 D56 D88 D152; do
-  python3 eval/experiment_false_positive.py \
-    --data data/${DS}.json --t 2 --code compact \
-    --out results/ours/fpr/ --prefix fpr_compact_t2_${DS}
-done
-# (repeat for rs16 and for t ∈ {4, 8} where applicable)
+python eval/evaluation_mc_codenet.py \
+  --data data/D32.json --code compact --t 2 --curve legacy \
+  --samples 250 --no-llm --out run_outputs/attack_sweep --prefix compact_t2_D32
+
+python eval/eval_graduated_attack.py \
+  --data data/D32.json --code compact --t 2 --curve legacy \
+  --samples 250 --seed 42 --out run_outputs/graduated
+
+python eval/experiment_false_positive.py \
+  --data data/D32.json --code compact --t 2 --curve legacy \
+  --out run_outputs/fpr
+
+python eval/experiment_fidelity.py \
+  --data data/D32.json --code compact --t 2 --curve legacy \
+  --out run_outputs/fidelity
+
+python eval/experiment_timing.py \
+  --data data/D32.json --code compact --t 2 --curve legacy \
+  --samples 250 --out run_outputs/timing
 ```
 
-### 4. Fidelity (Table 4, combined with FPR)
+The sweep writes a summary JSON, per-file CSV, and source-code JSON. Empty CSV cells mean an attack or original variable-only comparator was inapplicable. They are excluded from that column's denominator. Zero-admission configurations have a summary but no per-file observations. Timing values depend on the machine and are not expected to be bit-identical.
 
-Watermarks every file and checks that the output parses back to valid Python AST.
+The stored `orig_` columns belong to the older variable-only diagnostic comparator. Their aggregate consistency is validated, but `replay_results.py` regenerates the `mc_` columns. SrcMarker has its own checkpoint replay command below.
+
+## LLM rewriting without API calls
+
+All five final 250-row rewrite cohorts and caches are included. They draw from D56, D88, and D152, rather than D56 alone. Replay regenerates the watermark with `uniform_legacy`, checks exact agreement with the archived input, applies the deterministic attacks, and decodes the saved LLM rewrite. The report retains input-binding and outcome checks separately.
 
 ```bash
-for DS in D32 D40 D56 D88 D152; do
-  python3 eval/experiment_fidelity.py \
-    --data data/${DS}.json --t 2 --code compact \
-    --out results/ours/fidelity/ --prefix fid_compact_t2_${DS}
-done
+python scripts/replay_results.py \
+  --summary results/baselines/llm_rewriting/llm_8ch_t8_gpt41_summary.json \
+  --out run_outputs/gpt41_replay.json
+
+python scripts/replay_results.py --llm-only --workers 5 \
+  --out run_outputs/llm_observations.json
+
+python eval/evaluation_mc_codenet.py \
+  --data data/cohorts/llm_gpt41.json --code compact --t 8 --curve legacy \
+  --assignment uniform_legacy --samples 250 --extended-attacks \
+  --llm-cache artifacts/llm_rewriting/gpt41.json --llm-model gpt-4.1 \
+  --out run_outputs/llm_rewriting --prefix llm_gpt41
 ```
 
-### 5. Embed/detect timing (Table 14)
+For evaluator runs, cache entries are bound to both the file ID and exact regenerated input. Missing entries require explicit API opt-in. Incompatible entries always fail. Selecting `coverage` for these historical caches produces input and outcome mismatches; see the profile audit in [release validation](docs/RELEASE_VALIDATION.md).
+
+Other cache names are `gpt35`, `gpt4omini`, `qwen25`, and `qwen3`. Their exact historical model strings and cohort membership are documented in [data/README.md](data/README.md).
+
+Fresh generation requires `--allow-api`, optional dependencies, and service access. Use a **new cache path** under `run_outputs/` and provide `OPENAI_API_KEY` through your environment for OpenAI models. Qwen requests use a local Ollama server. No credentials are bundled. Provider changes mean fresh outputs need not reproduce the archived text. The optional OpenAI client uses the [documented SDK client interface](https://developers.openai.com/api/docs/guides/conversation-state).
+
+## Baselines
+
+### SrcMarker-Py
+
+The recovered checkpoint and vocabulary are in `artifacts/srcmarker_v3/`. This is the project's Python adaptation of SrcMarker, with disclosed architectural and transformation differences. See [its settings](baselines/SrcMarker/SrcMarker_settings.md) before interpreting the comparison.
 
 ```bash
-python3 eval/experiment_timing.py \
-  --data data/D32.json --t 2 --code compact --samples 250 \
-  > results/ours/timing_D32_t2.json
-# ...repeat for (D40, t=4) and (D56, t=8); or aggregate into one timing.json
+python -m pip install -r requirements-srcmarker.txt
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python baselines/SrcMarker/srcmarker_python_v3.py \
+  --mode eval --ckpt artifacts/srcmarker_v3/best.pt \
+  --data data/D32.json --samples 250 --seed 42 \
+  --out run_outputs/srcmarker/D32.json
+
+python baselines/SrcMarker/srcmarker_fpr.py \
+  --ckpt artifacts/srcmarker_v3/best.pt --data data/D32.json --samples 2000
+
+# Compare every archived SrcMarker outcome across all seven datasets.
+python scripts/replay_srcmarker.py --workers 4
 ```
 
-### 6. LLM rewriting attack (Table 13)
+For retraining, the frozen filtered CodeSearchNet inputs and recovered training configuration are documented in the settings file. The checkpoint supports inference without retraining. A training seed alone does not guarantee identical neural weights across software and hardware configurations.
 
-An LLM (GPT-4.1, GPT-4o-mini, Qwen2.5/3-Coder, GPT-3.5-turbo) is given the watermarked code and asked to rewrite it. We then try to recover the 24-bit message from the rewritten version.
+### STONE
+
+Stored generated code and scores for 164 HumanEval+ problems, with five samples per problem, are in `baselines/STONE/results/stone_final_n5.json`. The standard-library validator recomputes the stored no-attack AUROC of 0.8691. It does not regenerate the model outputs. [STONE settings](baselines/STONE/STONE_settings.md) disclose the implementation changes and generation parameters.
 
 ```bash
-# Requires OPENAI_API_KEY (for GPT-*) or equivalent for Qwen models.
-# First pre-cache the LLM outputs:
-python3 eval/attack_llm.py \
-  --data data/D56 --t 8 --model gpt-4.1 --samples 250 \
-  --cache results/baselines/llm_rewriting/cache_t8_gpt41.json
-
-# Then run the attack sweep with the cache attached:
-python3 eval/evaluation_mc_codenet.py \
-  --data data/D56.json --t 8 --code compact --samples 250 \
-  --llm-cache results/baselines/llm_rewriting/cache_t8_gpt41.json \
-  --llm-model gpt-4.1 \
-  --out results/baselines/llm_rewriting/ --prefix llm_8ch_t8_gpt41
-
-# Repeat for each attacker: gpt-4o-mini, gpt-3.5-turbo, qwen2.5-coder-32b, qwen3-coder-30b
+python -m pip install -r requirements-stone.txt
+python baselines/STONE/eval_stone_attacks.py \
+  --n_samples 5 --seed 42 --gamma 0.5 --delta 2.0 \
+  --prefix_length 1 --max_new_tokens 512 \
+  --out run_outputs/stone/stone_final_n5.json
 ```
 
-### 7. ACW baseline (Tables 6, 7)
+Fresh generation downloads Qwen2.5-Coder-3B-Instruct and HumanEval+ and is substantially more expensive than stored-score aggregation. A GPU is recommended. The historical model revision was not recorded; fresh generation is not promised to match the saved outputs exactly.
 
-ACW uses 45 idempotent Sourcery transforms; detection is "does re-applying the rule set change the code?". We run the same 12-attack suite on it.
+### ACW
+
+ACW requires Sourcery access, autopep8, libcst, and an upstream AST helper. The helper downloader pins and verifies the upstream file and keeps it outside the distributed source tree. Missing tools and service failures stop execution.
 
 ```bash
-for DS in D32 D40 D56 D88 D152; do
-  python3 baselines/acw_baseline_full.py \
-    --data data/${DS}.json --samples 250 \
-    --out results/baselines/acw/ --prefix acw_${DS}
-done
+python -m pip install -r requirements-acw.txt
+python scripts/fetch_acw_helpers.py
+python baselines/ACW/acw_baseline_full.py --check-dependencies
+# Authenticate Sourcery using your own account before the evaluation.
+python baselines/ACW/acw_baseline_full.py \
+  --data data/D32.json --samples 250 --out run_outputs/acw --prefix acw_D32
 ```
 
-### 8. SrcMarker-Py baseline (Tables 6, 7)
+The dependency check verifies installed tools, not account authorization. See [ACW settings](baselines/ACW/ACW_settings.md) and the [upstream setup instructions](https://github.com/Noelle1831-k/ACW#quick-start). Historical aggregate results remain available without service access.
 
-A 4-bit neural watermark (BiGRU encoder, max-pool aggregation). Requires training once, then evaluation on each dataset.
+## Files and provenance
 
-**Training (one-time, ~4 hours on a single GPU):**
+| Location | Purpose |
+|---|---|
+| `core/`, `eval/` | Embedding, detection, attacks, and experiment entry points |
+| `data/` | Frozen evaluation inputs and exact LLM rewrite cohorts |
+| `artifacts/` | Checkpoint, vocabulary, training inputs, rewrite caches, SHA-256 manifest |
+| `results/` | Archived observations, reconciled summaries, and correction history |
+| `baselines/` | Python adaptations and bundled STONE implementation |
+| `scripts/`, `tests/`, `.github/workflows/` | Release validation, replay, and regression checks |
+| `run_outputs/` | Ignored output location for new runs |
 
-```bash
-# Step 1: prepare training data from CodeSearchNet-Python
-python3 baselines/prepare_srcmarker_train.py        # writes data/srcmarker_{train,val}.json
-
-# Step 2: train the BiGRU (20 epochs → val_acc = 91.47%)
-python3 baselines/srcmarker_python_v3.py --mode train \
-  --data data/srcmarker_train.json --val_data data/srcmarker_val.json \
-  --out_dir ckpts/srcmarker_v3
-```
-
-**Attack evaluation (repeat per dataset):**
-
-```bash
-for DS in D32 D40 D56 D88 D152; do
-  python3 baselines/srcmarker_python_v3.py --mode eval \
-    --ckpt ckpts/srcmarker_v3/best.pt \
-    --data data/${DS}.json --samples 250 \
-    --out results/baselines/srcmarker/srcmarker_v3_${DS}.json
-done
-```
-
-**SrcMarker-Py FPR (used in Table 13):**
-
-```bash
-python3 baselines/srcmarker_fpr.py \
-  --ckpt ckpts/srcmarker_v3/best.pt \
-  --data data/D32.json --samples 2000
-# Prints avg FPR across the 16 possible 4-bit target messages.
-# Expected: ≈ 6.25% (matches the 1/16 random-chance bound).
-```
-
-### 9. STONE baseline (Table 8)
-
-STONE (Kim et al., 2025) is a generation-time watermarking scheme. We use Qwen2.5-Coder-3B-Instruct from STONE's official repo, generate watermarked code on 164 HumanEval+ problems (5 runs each), then apply our attack suite. See [baselines/STONE/STONE_settings.md](baselines/STONE/STONE_settings.md) for parameters and the three MarkLLM bug fixes we applied.
-
-```bash
-# Requires: pip install evalplus
-python3 baselines/STONE/eval_stone_attacks.py \
-  --samples 5 \
-  --out results/baselines/stone/stone_final_n5.json
-```
-
-
----
-
-## Summary: paper table → command
-
-| Paper table | Script | Results directory |
-|---|---|---|
-| 3 (datasets)         | — (computed from `data/*.json`)              | — |
-| 4 (FPR + fidelity)   | `experiment_false_positive.py`, `experiment_fidelity.py` | `results/ours/fpr/`, `results/ours/fidelity/` |
-| 5 (main robustness)  | `evaluation_mc_codenet.py`                   | `results/ours/attack_sweep/` |
-| 6 (ACW / SrcMarker on $D_{32}$) | `acw_baseline_full.py`, `srcmarker_python_v3.py --mode eval`, `srcmarker_fpr.py` | `results/baselines/acw/`, `results/baselines/srcmarker/` |
-| 7 (cross-dataset baselines) | same as Table 6                         | `results/baselines/{acw,srcmarker}/` |
-| 8 (STONE comparison) | `baselines/STONE/eval_stone_attacks.py`      | `results/baselines/stone/` |
-| 9 (real LLM code)    | `evaluation_mc_codenet.py` on `data/llm_generated/*` | `results/ours/attack_sweep/` |
-| 10 (cross-dataset analysis) | `evaluation_mc_codenet.py`            | `results/ours/attack_sweep/` |
-| 11 (graduated per-site)     | `eval_graduated_attack.py`            | `results/ours/graduated/` |
-| 12 (capacity distribution)  | — (derived from `data/*.json`)        | — |
-| 13 (LLM rewriting)   | `attack_llm.py` + `evaluation_mc_codenet.py` | `results/baselines/llm_rewriting/` |
-| 14 (timing)          | `experiment_timing.py`                       | `results/ours/timing.json` |
-
-See [`results/RESULTS_MANIFEST.md`](results/RESULTS_MANIFEST.md) for the exact file path backing every number in the paper, and [`results/disjoint_summary.md`](results/disjoint_summary.md) for the authoritative narrative summary.
-
-## Paper
-
-[paper/ccs_main.pdf](paper/ccs_main.pdf) — *Multi-Channel Spread-Spectrum Code Watermarking* (CCS submission).
-
-## Citation
-
-```bibtex
-@inproceedings{multichannel2026,
-  title  = {Multi-Channel Spread-Spectrum Code Watermarking},
-  author = {Anonymous},
-  year   = {2026},
-  note   = {Under submission}
-}
-```
+Original project code is released under [MIT](LICENSE). Third-party implementations and source datasets retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Check [data provenance](data/README.md) before redistributing derived inputs. The release does not bundle a paper PDF or claim a publication venue.

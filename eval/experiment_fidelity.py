@@ -10,10 +10,10 @@ Usage:
 """
 
 import sys, ast, json, argparse
-sys.path.insert(0, '.')
-
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.watermarker_mc import MultiChannelWatermarker
+from core.ecc import experiment_key
 from core.ast_utils import extract_variables, extend_single_word_variables
 from core.channels import normalize_structural, extract_structural_sites
 
@@ -22,7 +22,7 @@ def run(args):
     data_path = Path(args.data)
     wm = MultiChannelWatermarker(t=args.t, msg_chars=args.msg_chars,
                                  bits_per_char=args.bits_per_char,
-                                 code=args.code)
+                                 code=args.code, key=experiment_key(args.curve))
 
     print('=' * 64)
     print('  Fidelity (AST validity) — full dataset')
@@ -126,10 +126,11 @@ def main():
         description='Fidelity (AST validity only) on full dataset',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    p.add_argument('--data',    default='data_reranged/D40.json')
+    p.add_argument('--data',    default='data/D40.json')
+    p.add_argument('--curve', choices=['legacy', 'secp256k1'], default='legacy')
     p.add_argument('--t',       type=int, default=2)
     p.add_argument('--code',    choices=['compact', 'rs16'], default='rs16')
-    p.add_argument('--out',     default='results/sweep')
+    p.add_argument('--out',     default='run_outputs/fidelity')
     p.add_argument('--prefix',  default=None)
     p.add_argument('--msg-chars',     type=int, default=4)
     p.add_argument('--bits-per-char', type=int, default=6)

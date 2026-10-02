@@ -1,0 +1,3 @@
+# Needed only for fresh OpenAI generation, never for archived-cache replay.
+openai==1.109.1
+httpx==0.28.1

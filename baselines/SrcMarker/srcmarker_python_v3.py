@@ -47,7 +47,7 @@ Usage:
         --data data_reranged/D32.json \\
         --out results/srcmarker_v3_D32.json
 """
-import argparse, json, random, time, ast as _ast
+import argparse, json, random, time, ast as _ast, gzip
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -311,7 +311,8 @@ def load_code_v3(path: str, limit: Optional[int] = None) -> List[str]:
     """Load Python snippets that have ≥1 site from each structural bit group
     and ≥1 embeddable variable. This is more permissive than the hybrid
     (which required both aug_assign AND compare_dir specifically)."""
-    data = json.loads(Path(path).read_text())
+    with (gzip.open(path, 'rt') if str(path).endswith('.gz') else open(path)) as stream:
+        data = json.load(stream)
     srcs = []
     for v in data.values():
         if not v: continue
@@ -531,7 +532,7 @@ def evaluate(args):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f'device: {device}', flush=True)
 
-    ckpt  = torch.load(args.ckpt, map_location=device)
+    ckpt  = torch.load(args.ckpt, map_location=device, weights_only=True)
     vocab = Vocab(); vocab.load(str(Path(args.ckpt).parent / 'vocab.json'))
 
     ck_args = ckpt['args']
@@ -631,7 +632,7 @@ def evaluate(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--mode',           default='train', choices=['train', 'eval'])
-    p.add_argument('--data',           default='data/srcmarker_train.json')
+    p.add_argument('--data',           default='artifacts/srcmarker_v3/train.json.gz')
     p.add_argument('--val_data',       default=None)
     p.add_argument('--train_limit',    type=int, default=None)
     p.add_argument('--val_limit',      type=int, default=None)
@@ -646,7 +647,7 @@ def main():
     p.add_argument('--aug_prob',       type=float, default=0.4)
     p.add_argument('--seed',           type=int, default=42)
     p.add_argument('--out_dir',        default='ckpts/srcmarker_v3')
-    p.add_argument('--ckpt',           default='ckpts/srcmarker_v3/best.pt')
+    p.add_argument('--ckpt',           default='artifacts/srcmarker_v3/best.pt')
     p.add_argument('--samples',        type=int, default=250)
     p.add_argument('--out',            default=None)
     args = p.parse_args()

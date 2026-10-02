@@ -221,9 +221,21 @@ def default_key() -> ECCKey:
 def toy_key() -> ECCKey:
     """
     Small toy curve y^2 = x^3 + 2x + 7 over GF(127), order=101, G=(2,107), K=7.
-    Retained only for legacy tests or demonstration; do not use in experiments.
+    Historical experiment key. Use only for reproducing archived experiments,
+    never as a security parameter for a deployment.
     """
     return ECCKey(p=127, a=2, b=7, G=(2, 107), K=7, order=101)
+
+
+def experiment_key(curve: str = 'legacy', scalar: int = 7) -> ECCKey:
+    """Select the documented experiment curve without changing library defaults."""
+    if curve == 'secp256k1':
+        return secp256k1_key(scalar)
+    if curve == 'legacy':
+        if scalar <= 0 or scalar % 101 == 0:
+            raise ValueError('legacy scalar must be positive and nonzero modulo 101')
+        return ECCKey(p=127, a=2, b=7, G=(2, 107), K=scalar, order=101)
+    raise ValueError(f'unknown curve: {curve}')
 
 
 def make_key(K: int, p: int = SECP256K1_P, a: int = SECP256K1_A, b: int = SECP256K1_B,

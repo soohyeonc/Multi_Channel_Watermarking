@@ -35,59 +35,59 @@
   },
   "mc_results": {
     "no_attack": {
-      "ok": 251,
+      "ok": 250,
       "fail": 0
     },
     "rename_2": {
-      "ok": 246,
+      "ok": 245,
       "fail": 5
     },
     "rename_4": {
-      "ok": 246,
+      "ok": 245,
       "fail": 5
     },
     "rename_8": {
-      "ok": 245,
+      "ok": 244,
       "fail": 6
     },
     "rename_16": {
       "ok": 35,
-      "fail": 181
+      "fail": 180
     },
     "rename_32": {
       "ok": 0,
       "fail": 15
     },
     "aug_assign": {
-      "ok": 178,
+      "ok": 177,
       "fail": 73
     },
     "compare_dir": {
-      "ok": 150,
+      "ok": 149,
       "fail": 101
     },
     "equality_dir": {
-      "ok": 125,
+      "ok": 124,
       "fail": 126
     },
     "list_comp": {
       "ok": 192,
-      "fail": 59
+      "fail": 58
     },
     "ternary": {
-      "ok": 240,
+      "ok": 239,
       "fail": 11
     },
     "operand_order": {
       "ok": 75,
-      "fail": 176
+      "fail": 175
     },
     "empty_coll": {
-      "ok": 187,
+      "ok": 186,
       "fail": 64
     },
     "none_check": {
-      "ok": 244,
+      "ok": 243,
       "fail": 7
     }
   },

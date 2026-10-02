@@ -12,11 +12,10 @@ Usage:
 """
 
 import sys, json, argparse
-sys.path.insert(0, '.')
-
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.watermarker_mc import MultiChannelWatermarker
-from core.ecc import make_key
+from core.ecc import experiment_key
 from core.ast_utils import extract_variables, extend_single_word_variables
 from core.channels import normalize_structural, extract_structural_sites
 
@@ -28,10 +27,10 @@ def run(args):
 
     wm = MultiChannelWatermarker(t=t, msg_chars=args.msg_chars,
                                  bits_per_char=args.bits_per_char,
-                                 code=args.code)
+                                 code=args.code, key=experiment_key(args.curve))
 
     # A second key for wrong-key test
-    wrong_key = make_key(args.wrong_key_seed)
+    wrong_key = experiment_key(args.curve, args.wrong_key_seed)
     wm_wrong = MultiChannelWatermarker(t=t, msg_chars=args.msg_chars,
                                        bits_per_char=args.bits_per_char,
                                        code=args.code,
@@ -110,9 +109,11 @@ def run(args):
     print('=' * 64)
     print('  RESULTS')
     print('=' * 64)
-    print(f'  Skipped (below capacity): {n_skipped}')
+    print(f'  Skipped (capacity, preprocessing, or embedding): {n_skipped}')
     print()
     print(f'  2.4  Plain code detection (false positive rate):')
+    if not n_plain or not n_wrongkey:
+        raise ValueError('No eligible examples completed detection')
     print(f'       {fp_plain}/{n_plain} = {fp_plain/n_plain:.4%}')
     print()
     print(f'  4.2.2 Wrong-key detection:')
@@ -147,12 +148,13 @@ def main():
         description='False positive rate experiment (2.4 + 4.2.2)',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument('--data',    default='data_reranged/D40.json')
+    parser.add_argument('--data',    default='data/D40.json')
+    parser.add_argument('--curve', choices=['legacy', 'secp256k1'], default='legacy')
     parser.add_argument('--t',       type=int, default=2)
     parser.add_argument('--code',    choices=['compact', 'rs16'], default='rs16')
     parser.add_argument('--samples', type=int, default=10**9,
                         help='Cap on samples (default: process whole dataset)')
-    parser.add_argument('--out',     default='results/sweep')
+    parser.add_argument('--out',     default='run_outputs/fpr')
     parser.add_argument('--prefix',  default=None)
     parser.add_argument('--msg-chars',     type=int, default=4)
     parser.add_argument('--bits-per-char', type=int, default=6)

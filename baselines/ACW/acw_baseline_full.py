@@ -10,12 +10,12 @@ Pipeline per file:
          → tab convert (45) → watermarked
   Detect: apply same pipeline to received code; byte-identical to input ⇒ watermarked
 
-This implements ACW's full method (all 46 rules); our prior `eval_acw_baseline.py`
-only covered the AST rules 36-39. Now it's the complete paper comparison.
+This adapter applies the 45-rule pipeline described below. Its external
+Sourcery service and pinned upstream AST helpers are required.
 
 Usage:
-    python3 acw_baseline_full.py --data data_reranged/D88.json --samples 250 \
-        --out results/sweep --prefix acw_D88
+    python baselines/ACW/acw_baseline_full.py --data data/D88.json --samples 250 \
+        --out run_outputs/acw --prefix acw_D88
 """
 import sys, os, hashlib, json, argparse, subprocess, tempfile, shutil, time, ast
 from pathlib import Path
@@ -25,6 +25,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(_REPO_ROOT))
 sys.path.insert(0, str(_REPO_ROOT / 'eval'))
+sys.path.insert(0, str(_REPO_ROOT / '.external' / 'acw'))
 
 # Reuse our attack definitions (already parameterised)
 from evaluation_mc_codenet import (
@@ -38,9 +39,26 @@ def _run(cmd, cwd=None, timeout=30):
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                            timeout=timeout)
-        return r.returncode == 0
+        if r.returncode:
+            raise RuntimeError(f'{cmd[0]} failed: {r.stderr.strip()}')
+        return True
     except subprocess.TimeoutExpired:
-        return False
+        raise RuntimeError(f'{cmd[0]} timed out')
+
+
+def check_dependencies():
+    missing = [name for name in ('sourcery', 'autopep8') if shutil.which(name) is None]
+    if missing:
+        raise RuntimeError('Missing CLI tools: ' + ', '.join(missing) +
+                           '; install requirements-acw.txt')
+    try:
+        import base_ast
+    except ImportError as error:
+        raise RuntimeError('Run scripts/fetch_acw_helpers.py and install requirements-acw.txt') from error
+    for name in ('transform_operations_add', 'transform_operations_mult',
+                 'transform_comparison_LG', 'transform_comparison_LGE'):
+        if not callable(getattr(base_ast, name, None)):
+            raise RuntimeError(f'Missing ACW helper {name}')
 
 
 def _file_hash(path):
@@ -77,17 +95,11 @@ def acw_apply_transforms(file_path: str) -> None:
 
     # Rules 36-39: AST reorderings (operand/comparison swaps) — call directly
     # (their reorder_process wrapper has a bug in signature invocation)
-    try:
-        from base_ast import (transform_operations_add, transform_operations_mult,
-                              transform_comparison_LG, transform_comparison_LGE)
-        for fn in (transform_operations_add, transform_operations_mult,
-                   transform_comparison_LG, transform_comparison_LGE):
-            try:
-                fn(file_path)
-            except Exception:
-                pass
-    except Exception:
-        pass
+    from base_ast import (transform_operations_add, transform_operations_mult,
+                          transform_comparison_LG, transform_comparison_LGE)
+    for fn in (transform_operations_add, transform_operations_mult,
+               transform_comparison_LG, transform_comparison_LGE):
+        fn(file_path)
 
     # Rules 40-44: autopep8
     for sel in ('E225,E226,E227,E228,E241,E242,E251,E252,E231', 'E27',
@@ -123,6 +135,8 @@ def acw_embed(source: str) -> str | None:
             _apply_until_fixed(p)
             with open(p) as f:
                 return f.read()
+        except RuntimeError:
+            raise
         except Exception:
             return None
 
@@ -142,6 +156,8 @@ def acw_detect(source: str) -> bool:
             acw_apply_transforms(p)
             h_after = _file_hash(p)
             return h_before == h_after
+        except RuntimeError:
+            raise
         except Exception:
             return False
 
@@ -177,6 +193,8 @@ def process_one_file(args):
         wm = acw_embed(source)
         if wm is None:
             return None
+    except RuntimeError:
+        raise
     except Exception:
         return None
 
@@ -187,6 +205,8 @@ def process_one_file(args):
         try:
             attacked = ATTACK_FNS[name](wm)
             out[name] = int(acw_detect(attacked))
+        except RuntimeError:
+            raise
         except Exception:
             out[name] = 0
     return out
@@ -194,12 +214,19 @@ def process_one_file(args):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--data', required=True)
+    p.add_argument('--data')
+    p.add_argument('--check-dependencies', action='store_true')
     p.add_argument('--samples', type=int, default=250)
-    p.add_argument('--out', default='results/sweep')
+    p.add_argument('--out', default='run_outputs/acw')
     p.add_argument('--prefix', default=None)
     p.add_argument('--workers', type=int, default=4)
     args = p.parse_args()
+    check_dependencies()
+    if args.check_dependencies:
+        print('ACW dependencies available. Sourcery authentication is checked when transforms run.')
+        return
+    if not args.data:
+        p.error('--data is required for evaluation')
 
     data_path = Path(args.data)
     ds_name = data_path.stem
@@ -228,12 +255,14 @@ def main():
 
     # Aggregate
     N = len(rows)
+    if not N:
+        raise RuntimeError('No examples completed ACW embedding; verify Sourcery access and diagnostics')
     attack_keys = ['no_attack'] + ATTACK_ORDER
     agg = {k: sum(r[k] for r in rows) for k in attack_keys}
     fp_plain_total = sum(r.get('fp_plain', 0) for r in rows)
 
     result = {
-        'dataset': str(data_path), 'n': N,
+        'dataset': str(data_path), 'n': N, 'n_attempted': len(items), 'n_skipped': len(items) - N,
         'fp_plain': fp_plain_total,
         'fp_plain_rate': fp_plain_total / N if N else 0,
         'results': {k: {'ok': agg[k], 'n': N, 'acc': agg[k] / N if N else 0}

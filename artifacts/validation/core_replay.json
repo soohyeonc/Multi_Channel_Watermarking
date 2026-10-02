@@ -1,0 +1,394 @@
+{
+  "python": "3.12.14",
+  "curve": "legacy",
+  "status": "PASS",
+  "cache_input_differences": 0,
+  "rows": 6543,
+  "checks": 86365,
+  "results": [
+    {
+      "file": "results/ours/attack_sweep/compact_t2_D152_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3472,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_D32_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3015,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_D40_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3111,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_D56_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3217,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_D88_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3392,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_gpt41_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3318,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t2_llama4_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3157,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_D152_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3472,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_D32_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_D40_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3125,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_D56_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3217,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_D88_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3392,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_gpt41_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 240,
+      "checks": 3209,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t4_llama4_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 184,
+      "checks": 2365,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_D152_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3472,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_D32_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_D40_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_D56_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3230,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_D88_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3392,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_gpt41_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 184,
+      "checks": 2498,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/compact_t8_llama4_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 79,
+      "checks": 1031,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_D152_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3472,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_D32_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_D40_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3075,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_D56_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3204,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_D88_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3381,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_gpt41_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 220,
+      "checks": 2948,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t2_llama4_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 123,
+      "checks": 1577,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_D152_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3472,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_D32_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_D40_summary.json",
+      "rows": 0,
+      "checks": 0,
+      "mismatches": []
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_D56_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3230,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_D88_summary.json",
+      "assignment": "coverage",
+      "rows": 250,
+      "checks": 3392,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_gpt41_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 184,
+      "checks": 2498,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    },
+    {
+      "file": "results/ours/attack_sweep/rs16_t4_llama4_matched_summary.json",
+      "assignment": "coverage",
+      "rows": 79,
+      "checks": 1031,
+      "mismatches": [],
+      "cache_input_differences": [],
+      "cached_inputs_clean_decoding": {
+        "ok": 0,
+        "fail": 0
+      }
+    }
+  ]
+}

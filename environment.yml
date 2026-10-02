@@ -1,0 +1,8 @@
+name: multi_channel_watermarking
+channels:
+  - defaults
+dependencies:
+  - python=3.12.14
+  - pip
+variables:
+  PYTHONNOUSERSITE: '1'

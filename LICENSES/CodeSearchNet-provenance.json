@@ -1,0 +1,10 @@
+{
+  "source": "https://huggingface.co/datasets/macavaney/codesearchnet-mirror/resolve/561012bd1f033a5dbe92414c3659d70fd569dfa6/v2/python.zip",
+  "archive_sha256_from_mirror_metadata": "7223c6460bebfa85697b586da91e47bc5d64790a4d60bba5917106458ab6b40e",
+  "license_member": "python_licenses.pkl",
+  "member_sha256": "404333e78827bd1743073251c65333239e625820d917bbcaf821dd0fd4433897",
+  "license_records": 17059,
+  "conversion": "Restricted unpickler, only plain container values allowed; JSON with ASCII escapes, deterministic gzip mtime 0",
+  "verification": "ZIP member CRC verified. Complete archive hash is supplied by mirror metadata and was not locally verified because only the license ZIP member was downloaded.",
+  "bundle_sha256": "93728f7bdda7dcdb8c27738f12c614c5fffa064d1cd66003f8314fcb2ec40b6e"
+}

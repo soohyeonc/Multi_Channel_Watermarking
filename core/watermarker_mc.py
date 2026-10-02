@@ -157,6 +157,31 @@ def _compute_bit_assignment(
     return assignments
 
 
+def _compute_uniform_bit_assignment(
+    pool: List[UnifiedSite],
+    ecc_key: ECCKey,
+    n_codeword_bits: int,
+    n_codeword_symbols: int,
+) -> List[Tuple[UnifiedSite, Tuple[int, ...]]]:
+    """Historical LLM profile: structural sites cycle over all codeword bits.
+
+    Unlike the current coverage-first rule, this does not fill uncovered bits
+    before assigning extra structural votes. This compatibility rule was
+    reconstructed from archived watermark inputs; see docs/RELEASE_VALIDATION.md.
+    """
+    n_vars = sum(site.channel == ChannelType.VARIABLE for site in pool)
+    var_slots = iter(ecc_key.pseudo_random_assignment(n_vars, n_codeword_symbols))
+    struct_slots = iter(ecc_key.pseudo_random_assignment(len(pool) - n_vars, n_codeword_bits))
+    assignments = []
+    for site in pool:
+        if site.channel == ChannelType.VARIABLE:
+            slot = next(var_slots)
+            assignments.append((site, (slot * 2, slot * 2 + 1)))
+        else:
+            assignments.append((site, (next(struct_slots),)))
+    return assignments
+
+
 # ── Result types ─────────────────────────────────────────────────────────────
 
 @dataclass
@@ -246,6 +271,7 @@ class MultiChannelWatermarker:
         bits_per_char: int = DEFAULT_BITS_PER_CHAR,
         fixed_capacity: bool = False,
         code: str = 'compact',
+        assignment: str = 'coverage',
     ) -> None:
         """
         Args (additions):
@@ -258,6 +284,11 @@ class MultiChannelWatermarker:
                                        Supports t ∈ {2, 4} only (block length cap).
         """
         self.key  = key or default_key()
+        if assignment not in ('coverage', 'uniform_legacy'):
+            raise ValueError(f'unknown assignment profile: {assignment}')
+        self.assignment = assignment
+        self._assign_bits = (_compute_bit_assignment if assignment == 'coverage'
+                             else _compute_uniform_bit_assignment)
         self.t    = t
         self.enabled_channels = (
             enabled_channels if enabled_channels is not None else self.SAFE_CHANNELS
@@ -386,7 +417,7 @@ class MultiChannelWatermarker:
         codeword_bits = self._encode_to_bits(msg_symbols)
 
         # 5. Assign bit positions to all sites
-        assignments = _compute_bit_assignment(
+        assignments = self._assign_bits(
             pool, self.key, self.n_codeword_bits, self.n_codeword_symbols,
         )
 
@@ -497,7 +528,7 @@ class MultiChannelWatermarker:
         }
 
         # Bit assignments (same key, same pool order → identical to embed)
-        assignments = _compute_bit_assignment(
+        assignments = self._assign_bits(
             pool, self.key, self.n_codeword_bits, self.n_codeword_symbols,
         )
 

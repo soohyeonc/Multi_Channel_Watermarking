@@ -1,0 +1,19 @@
+{
+  "source": "Recovered author CodeSearchNet Python training files",
+  "selection": "load_code_v3 in insertion order, limit 20000 train / 2000 val; shuffle training with seed 42 before vocabulary construction",
+  "vocabulary_matches_checkpoint": true,
+  "splits": {
+    "train": {
+      "raw_records": 140757,
+      "raw_sha256": "1d215c82e8b66f4e517acbed3d648079b4a9161dc3cbcb733c6a31f21f233e2b",
+      "selected_records": 20000,
+      "snapshot_sha256": "7a2ca2c8628e00b1041b7beb390eb7bf736ec0c0c6a5c5bb38f95310ef0dd812"
+    },
+    "val": {
+      "raw_records": 10000,
+      "raw_sha256": "efa20092e9982be7dab570d4d14536e9f568cd567673462129d452942986f259",
+      "selected_records": 1539,
+      "snapshot_sha256": "4fde10242ddae17cf2a123c570e40caa89bed552dba0248758785ae6047d8597"
+    }
+  }
+}

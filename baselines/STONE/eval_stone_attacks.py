@@ -89,18 +89,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', default='qwen3b', choices=['qwen3b'])
     parser.add_argument('--data', default='humanevalplus', choices=['humanevalplus'])
-    parser.add_argument('--n_samples', type=int, default=1)
+    parser.add_argument('--n_samples', '--samples', type=int, default=5)
     parser.add_argument('--seed', type=int, default=42,
                         help='base torch seed; each sample seeds at seed + 10000*i + sample_idx')
     parser.add_argument('--hash_key', type=int, default=15485863)
     parser.add_argument('--gamma', type=float, default=0.5)
-    parser.add_argument('--delta', type=float, default=0.5)
+    parser.add_argument('--delta', type=float, default=2.0)
     parser.add_argument('--skipping_rule', default='all_pl')
     parser.add_argument('--watermark_on_pl', default='False')
     parser.add_argument('--z_threshold', type=float, default=10.0)
     parser.add_argument('--prefix_length', type=int, default=1)
-    parser.add_argument('--max_new_tokens', type=int, default=200)
-    parser.add_argument('--out', default='results/stone_attack_eval.json')
+    parser.add_argument('--max_new_tokens', type=int, default=512)
+    parser.add_argument('--out', default='run_outputs/stone/stone_attack_eval.json')
     parser.add_argument('--cache_dir', default=os.path.expanduser('~/.cache/huggingface/hub'))
     parser.add_argument('--resume', action='store_true', help='skip already done tasks')
     parser.add_argument('--limit', type=int, default=None, help='limit number of problems')
@@ -128,7 +128,7 @@ def main():
         load_kwargs['device_map'] = 'auto'
         print('Using 8-bit quantization')
     else:
-        load_kwargs['dtype'] = torch.float16
+        load_kwargs['torch_dtype'] = torch.float16 if device.type == 'cuda' else torch.float32
 
     gen_model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
     if not (args.load_in_4bit or args.load_in_8bit):

@@ -22,17 +22,17 @@ Usage:
 """
 
 import sys, ast, copy, csv, argparse, json
-sys.path.insert(0, '.')
-
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.watermarker_mc import MultiChannelWatermarker
 from core.watermarker import Watermarker
+from core.ecc import experiment_key
 from core.ast_utils import (
     extract_variables, rename_variables,
     extend_single_word_variables, apply_convention, Convention,
 )
 from core.channels import normalize_structural, extract_structural_sites
-from attack_llm import attack_llm_refactor
+from eval.attack_llm import attack_llm_refactor
 
 
 # ── Attack implementations ────────────────────────────────────────────────────
@@ -422,8 +422,10 @@ def evaluate(args):
     mc_wm   = MultiChannelWatermarker(t=t_val, msg_chars=msg_chars, bits_per_char=bits_per_char,
                                       enabled_channels=enabled_channels,
                                       fixed_capacity=fixed_capacity,
-                                      code=getattr(args, 'code', 'compact'))
-    orig_wm = Watermarker(t=t_val)
+                                      code=getattr(args, 'code', 'compact'),
+                                      key=experiment_key(args.curve),
+                                      assignment=getattr(args, 'assignment', 'coverage'))
+    orig_wm = Watermarker(t=t_val, key=experiment_key(args.curve))
 
     # LLM cache file (single JSON)
     llm_cache_path = Path(args.llm_cache) if args.llm_cache else Path(f'data/LLM/t{t_val}.json')
@@ -434,7 +436,7 @@ def evaluate(args):
     msg_bits = msg_chars * bits_per_char
     enc_label = f'{msg_chars}c/{bits_per_char}b'
     print(f'  Dataset   : {data_path}')
-    print(f'  t         : {t_val}  (RS corrects up to {2*t_val} symbol erasures)')
+    print(f'  Code      : {args.code}, t={t_val}, curve={args.curve}')
     print(f'  Encoding  : {enc_label} ({msg_bits}-bit message, {mc_wm.n_codeword_bits}-bit codeword)')
     print(f'  MC bits   : {mc_wm.n_codeword_bits}  |  Orig vars: {orig_wm.n_symbols}')
     print(f'  Samples   : {max_samples}')
@@ -451,6 +453,8 @@ def evaluate(args):
         'aug_assign', 'compare_dir', 'equality_dir', 'list_comp', 'ternary',
         'operand_order', 'empty_coll', 'none_check',
     ]
+    if getattr(args, 'extended_attacks', False):
+        ATTACKS.extend(['struct_all', 'combine_all'])
     if use_llm:
         ATTACKS.append('llm_refactor')
 
@@ -569,15 +573,18 @@ def evaluate(args):
                 elif atk == 'combine_all':
                     ok = mc_run(attack_combine_all(mc_src, 4))
                 elif atk == 'llm_refactor':
-                    attacked_llm = attack_llm_refactor(
-                        mc_src, file_id=file_id, cache_path=llm_cache_path,
-                        original_file=file_key, model=llm_model)
+                    try:
+                        attacked_llm = attack_llm_refactor(
+                            mc_src, file_id=file_id, cache_path=llm_cache_path,
+                            original_file=file_key, model=llm_model,
+                            allow_api=args.allow_api)
+                    except Exception as error:
+                        raise SystemExit(f'LLM attack failed for {file_key}: {error}') from error
                     ok = mc_run(attacked_llm)
                 else:
                     ok = False
 
                 row[f'mc_{atk}'] = int(ok)
-                _tally(mc_results, atk, ok)
 
             # ── Embed (Original) ──────────────────────────────────────
             if n_vars >= orig_wm.n_symbols:
@@ -594,13 +601,19 @@ def evaluate(args):
                     else:
                         ok = False
                     row[f'orig_{atk}'] = int(ok)
-                    _tally(orig_results, atk, ok)
             else:
                 orig_skipped += 1
                 for atk in ORIG_ATTACKS:
                     row[f'orig_{atk}'] = ''
 
             csv_rows.append(row)
+            # Commit counters only after the entire row completed successfully.
+            for atk in ATTACKS:
+                if row.get(f'mc_{atk}') in (0, 1):
+                    _tally(mc_results, atk, row[f'mc_{atk}'])
+            for atk in ORIG_ATTACKS:
+                if row.get(f'orig_{atk}') in (0, 1):
+                    _tally(orig_results, atk, row[f'orig_{atk}'])
 
             # Store source code separately
             code_store[file_id] = {
@@ -717,6 +730,7 @@ def evaluate(args):
             'config':       vars(args),
             'total':        total,
             'errors':       errors,
+            'no_attack_skipped': no_attack_skipped,
             'n_scanned':    n_scan,
             'coverage_mc':  mc_cov / n_scan if n_scan else 0,
             'coverage_orig': orig_cov / n_scan if n_scan else 0,
@@ -763,6 +777,9 @@ def evaluate(args):
             writer.writerow(summary_row)
         print(f'  Summary CSV → {summary_csv_path}  (appended)')
 
+    if not total:
+        raise SystemExit('No examples completed evaluation; inspect capacity, skips, and errors above.')
+
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
@@ -771,18 +788,26 @@ def main():
         description='Multi-channel watermark evaluation on CodeNet',
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument('--data',      default='data/t2.json',
+    parser.add_argument('--data',      default='data/D32.json',
                         help='Path to dataset JSON file')
     parser.add_argument('--t',         type=int, default=2,
-                        help='RS correction capability')
+                        help='Redundancy parameter for the selected code')
     parser.add_argument('--samples',   type=int, default=250,
                         help='Max files to process')
-    parser.add_argument('--out',       default=None,
+    parser.add_argument('--out',       default='run_outputs/attack_sweep',
                         help='Output directory for CSV + JSON results')
     parser.add_argument('--prefix',    default=None,
                         help='Output file prefix (default: t{t})')
     parser.add_argument('--no-llm',    action='store_true',
                         help='Skip LLM refactoring attack')
+    parser.add_argument('--allow-api', action='store_true',
+                        help='Explicitly permit fresh API generation on cache misses')
+    parser.add_argument('--extended-attacks', action='store_true',
+                        help='Include struct_all and combine_all, as in archived LLM sweeps')
+    parser.add_argument('--curve', choices=['legacy', 'secp256k1'], default='legacy',
+                        help='legacy reproduces archived experiments; secp256k1 is a new configuration')
+    parser.add_argument('--assignment', choices=['coverage', 'uniform_legacy'], default='coverage',
+                        help='coverage for main sweeps; uniform_legacy for archived LLM sweeps')
     parser.add_argument('--llm-cache', default=None,
                         help='LLM cache JSON file (default: data/LLM/t{t}.json)')
     parser.add_argument('--llm-model', default='gpt-4.1',

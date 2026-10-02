@@ -1,0 +1,58 @@
+{
+  "purpose": "Deliberately incompatible coverage profile on historical uniform-assignment LLM cohorts; this is not the reproduction profile.",
+  "python": "3.12.14",
+  "curve": "legacy",
+  "assignment": "coverage",
+  "results": [
+    {
+      "file": "results/baselines/llm_rewriting/llm_8ch_t8_gpt35_summary.json",
+      "rows": 250,
+      "input_differences": 46,
+      "outcome_differences": 104,
+      "cached_inputs_clean_decoding": {
+        "ok": 212,
+        "fail": 38
+      }
+    },
+    {
+      "file": "results/baselines/llm_rewriting/llm_8ch_t8_gpt41_summary.json",
+      "rows": 250,
+      "input_differences": 46,
+      "outcome_differences": 95,
+      "cached_inputs_clean_decoding": {
+        "ok": 212,
+        "fail": 38
+      }
+    },
+    {
+      "file": "results/baselines/llm_rewriting/llm_8ch_t8_gpt4omini_summary.json",
+      "rows": 250,
+      "input_differences": 46,
+      "outcome_differences": 95,
+      "cached_inputs_clean_decoding": {
+        "ok": 212,
+        "fail": 38
+      }
+    },
+    {
+      "file": "results/baselines/llm_rewriting/llm_8ch_t8_qwen25_summary.json",
+      "rows": 250,
+      "input_differences": 47,
+      "outcome_differences": 98,
+      "cached_inputs_clean_decoding": {
+        "ok": 211,
+        "fail": 39
+      }
+    },
+    {
+      "file": "results/baselines/llm_rewriting/llm_8ch_t8_qwen3_summary.json",
+      "rows": 250,
+      "input_differences": 46,
+      "outcome_differences": 97,
+      "cached_inputs_clean_decoding": {
+        "ok": 212,
+        "fail": 38
+      }
+    }
+  ]
+}

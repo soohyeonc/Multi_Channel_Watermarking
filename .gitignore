@@ -29,3 +29,11 @@ paper/**
 
 # Internal working directory (not pushed to public repo)
 etc/
+
+# Local regenerated experiments and optional upstream downloads
+run_outputs/
+.external/
+.venv*/
+dist/
+.env
+.env.*
