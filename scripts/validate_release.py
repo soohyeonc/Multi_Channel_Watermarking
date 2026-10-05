@@ -152,7 +152,7 @@ def main():
     parser.add_argument('--smoke', action='store_true')
     args = parser.parse_args()
     if args.write_manifest:
-        record = dict(schema_version=1, release_date='2026-10-02', historical_curve='legacy',
+        record = dict(schema_version=1, release_date='2026-10-06', historical_curve='legacy',
                       python='3.12.14', assignment_profiles={'core_sweeps': 'coverage', 'llm_sweeps': 'uniform_legacy'},
                       payload='gpt4', files={str(p.relative_to(ROOT)): dict(sha256=digest(p), bytes=p.stat().st_size) for p in files()})
         MANIFEST.write_text(json.dumps(record, indent=2) + '\n')

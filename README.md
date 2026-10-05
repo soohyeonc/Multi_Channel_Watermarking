@@ -4,6 +4,8 @@ Research implementation of post-hoc watermarking for Python code. The core embed
 
 This release includes frozen evaluation datasets, per-file observations, LLM rewrite caches, and the SrcMarker-Py checkpoint. Start with the offline checks below. [Validation status](docs/RELEASE_VALIDATION.md) distinguishes completed checks from experiments that require external services or fresh training.
 
+For `aaai_main_new.pdf`, start with the [paper reproduction guide](docs/AAAI_REPRODUCTION.md) and [generated paper-to-result audit](results/AAAI_PAPER_AUDIT.md). The audit pins the exact PDF hash and maps 120 numerical entries to evidence. It finds eight numerical discrepancies, plus configuration and denominator differences documented in the guide. Replaying the archived results does not imply that every statement in that PDF is reproduced.
+
 The experiments use two assignment profiles. The main sweeps use `coverage`, which fills uncovered codeword bits first. The LLM sweeps use `uniform_legacy`, a reconstructed compatibility rule that distributes structural votes over all codeword bits. Both profiles are explicit in the replay tools. The LLM rule reproduces all 1,250 cached inputs byte for byte and all 18,750 recorded attack outcomes. This verifies the released cohorts; it does not identify a missing original source-code revision.
 
 ## Install and check
@@ -15,6 +17,7 @@ conda env create -f environment.yml
 conda activate multi_channel_watermarking
 python scripts/validate_release.py --smoke
 python -m unittest discover -s tests -v
+python -S scripts/audit_paper.py --check
 python scripts/replay_results.py --samples 10
 ```
 
@@ -46,7 +49,7 @@ python -m pip install -r requirements-srcmarker.txt
 - `compact` is the compact binary linear code; `rs16` is Reed-Solomon over GF(16). Their redundancy and erasure properties differ.
 - Two historical aggregate JSON files included observations absent from their finalized CSVs. [corrections.json](results/corrections.json) records the reconciled counts; originals are retained in `results/legacy/`. No archived per-file outcome was changed.
 
-Use [the results manifest](results/RESULTS_MANIFEST.md) to locate evidence and [the results summary](results/disjoint_summary.md) for exact counts. Paper table numbers are not used as identifiers because no versioned manuscript is bundled in this release.
+Use [the results manifest](results/RESULTS_MANIFEST.md) to locate evidence and [the results summary](results/disjoint_summary.md) for exact counts. The separate [paper audit](results/AAAI_PAPER_AUDIT.md) uses table numbers only for the PDF identified by its hash; the manuscript itself is not bundled.
 
 ## Run a new core evaluation
 

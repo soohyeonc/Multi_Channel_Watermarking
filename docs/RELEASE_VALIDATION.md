@@ -1,5 +1,19 @@
 # Reproduction release validation
 
+## Exact-PDF audit completed on 2026-10-06
+
+The current [AAAI reproduction guide](AAAI_REPRODUCTION.md) audits `aaai_main_new.pdf` by its exact SHA-256. The [generated numerical map](../results/AAAI_PAPER_AUDIT.md) checks 120 entries, including two not-applicable cells, directly against frozen artifacts. It finds seven outdated Table 2 percentages and an incorrect count of SrcMarker structural wins. Configuration, denominator, training-data, capacity, and historical-timing differences remain documented in the guide. The manuscript was not modified.
+
+The current run independently matched all 105,115 core and cached-LLM outcomes across 7,793 configuration rows and all 19,488 SrcMarker outcomes across 1,624 embedded rows. All 1,250 cached watermark inputs match regenerated text. The new checks on the seven explicit main-paper cohorts recovered the target and parsed successfully on all 1,750 files, with 0/1,750 target matches on plain sources and 0/1,750 under the wrong key. These negative controls are new validation, not recovered historical FPR records.
+
+All 55 graduated-corruption aggregate cells matched across the five datasets. The parallel replay preserves the original seeded shuffle order and calls the unchanged historical corruption embedder. The original serial path also completed matching checks on the four smaller datasets; its redundant D152 run was stopped after the full parallel matrix passed. [The machine-readable report](../artifacts/validation/aaai_2026-10-06.json) retains per-file negative-control evidence, replay counters, source hashes, and the manuscript discrepancy status.
+
+Ten regression tests passed. A clean export without the author working directories passed artifact validation and seven offline smoke entry points, regression tests, generated-summary and paper-audit checks, 123 sampled core outcomes, 75 sampled cached-LLM outcomes, seven per-file negative-control checks, 36 SrcMarker outcomes, and the graduated wrapper's 11 D32 cells. The full replays used the project environment; the clean export exercised smaller cohorts. All 170 pre-existing canonical input, result, checkpoint, and cache files covered by the preservation audit remained byte-identical to the starting commit.
+
+The older validation record below establishes the general release's provenance and limitations. The exact-PDF audit adds explicit paper-cohort negative controls and graduated replay rather than interpreting those older partial checks as proof of every paper claim.
+
+## General release validation from 2026-10-02
+
 Validation date: 2026-10-02. Reference runtime: Python 3.12.14 on Linux x86_64. Neural inference uses PyTorch 2.5.1+cpu. Original project code is MIT-licensed; upstream and dataset notices are retained separately.
 
 The release restores missing artifacts from the author working snapshot, fixes entry points and accounting, and makes historical configurations explicit. The original evaluation dataset files and every pre-existing per-file CSV remain byte-identical to starting commit `79cd3e686f0ca729592ab178baf1dc81825e5b01`.

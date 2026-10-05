@@ -29,6 +29,9 @@ def render():
              'Attack counters are checked against finalized per-file CSVs by `scripts/validate_release.py`. '
              'See [RESULTS_MANIFEST.md](RESULTS_MANIFEST.md) for file mappings and [corrections.json](corrections.json) '
              'for the two aggregate repairs. No per-file observation was changed.\n',
+             'For the exact `aaai_main_new.pdf` manuscript, see [AAAI_PAPER_AUDIT.md](AAAI_PAPER_AUDIT.md) '
+             'and [the reproduction guide](../docs/AAAI_REPRODUCTION.md). The paper audit preserves '
+             'the difference between canonical counts and the values printed in the PDF.\n',
              '## Interpretation\n',
              'All fractions below show successful recoveries over tested observations unless stated otherwise. '
              'The target label is `gpt4`. Core attack cohorts condition on clean embedding and decoding success. '

@@ -2,6 +2,8 @@
 
 The frozen per-file observations are the authority for attack counts. The release repairs two aggregate inconsistencies without changing any CSV outcome. See [corrections.json](corrections.json) and the original summaries in [legacy/](legacy/).
 
+The exact `aaai_main_new.pdf` is identified by SHA-256 in [the paper claim registry](../artifacts/paper/aaai_main_new_claims.json). [AAAI_PAPER_AUDIT.md](AAAI_PAPER_AUDIT.md) regenerates all recovery cells in main Tables 2 and 3, five rewrite rates, and selected prose statistics. [The reproduction guide](../docs/AAAI_REPRODUCTION.md) records the remaining configuration, denominator, and historical-evidence limits. The paper's printed values do not override finalized observations.
+
 Paths in historical JSON `config` fields describe the original workspace. Resolve `data_reranged/D*.json` to `data/D*.json`, matched datasets to `data/llm_generated/`, and old `ckpts/srcmarker_v3` paths to `artifacts/srcmarker_v3/`. LLM rewrite runs require the released mixed cohorts in `data/cohorts/`, not the obsolete broad path in their original config.
 
 | Experiment | Canonical evidence | Reproduction entry point |
