@@ -1,0 +1,2 @@
+# experiments/run_null.py draws the random registry labels with numpy.
+numpy==2.2.6

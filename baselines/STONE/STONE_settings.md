@@ -2,7 +2,7 @@
 
 The bundled implementation derives from [STONE](https://github.com/inistory/STONE-watermarking), based on MarkLLM. The source checkout used for provenance was revision `bb5d809c0c494a219411e861f2313cca2b9fd7b4`. Apache notices remain in the source; the license is included in `LICENSES/MarkLLM-Apache-2.0.txt`.
 
-The saved evidence is `baselines/STONE/results/stone_final_n5.json`. It contains generated code and detection scores for 164 HumanEval+ problems and five samples per problem. Recomputing AUROC from stored positive and negative scores requires no model or dataset download and is part of `scripts/validate_release.py`.
+The saved evidence is `baselines/STONE/results/stone_final_n5.json`. It contains generated code and detection scores for 164 HumanEval+ problems and five samples per problem. `experiments/stone_metrics.py` recomputes AUROC and the true-positive rates at 1% and 5% false-positive rates from these stored scores, with no model or dataset download.
 
 ## Generation settings
 

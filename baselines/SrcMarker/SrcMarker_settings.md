@@ -2,7 +2,7 @@
 
 Implementation: `baselines/SrcMarker/srcmarker_python_v3.py`.
 Checkpoint and vocabulary: `artifacts/srcmarker_v3/{best.pt,vocab.json}`.
-Archived outcomes: `results/baselines/srcmarker/srcmarker_v3_*.{json,csv}`.
+Outcomes on the files both systems mark: `results/srcmarker/`, produced by `experiments/run_srcmarker.py`.
 
 ## Adaptation and model
 
@@ -40,8 +40,6 @@ The inputs are already selected from the historical author files. The loader che
 
 ## Evaluation and limits
 
-The evaluator shuffles parseable inputs with seed 42, attempts 250, and samples a four-bit payload per input. Embedding failures are not replaced. Its 12 conditions are no attack, three rename attacks, and eight structural attacks. D32's archived no-attack count is 194/216, with 34 embedding failures among 250 attempted inputs. Read each saved JSON for the other denominators.
+`experiments/run_srcmarker.py` runs the evaluator, unchanged, on the files our guarded embedder admits in each evaluation set at t=2. It samples a four-bit payload per input with seed 42, and inputs that SrcMarker-Py cannot embed are not replaced. Table 3 and the supplement compare both systems on the files that both can mark, for example 153 of the 175 admitted D32 files. The 12 conditions are no attack, three rename attacks, and eight structural attacks.
 
-The FPR script reports the output distribution over all 16 payloads on plain inputs. Averaging all 16 label frequencies gives 1/16 by construction; that average alone is not evidence that the detector can distinguish unwatermarked from watermarked code.
-
-The 256-token limit can discard watermark-bearing code. The released results do not isolate this effect from other dataset differences, so they do not establish truncation as the sole cause of cross-dataset accuracy changes. Training and neural inference may depend on Python, PyTorch, and hardware. See [release validation](../../docs/RELEASE_VALIDATION.md) for measured replay agreement rather than assuming exact reproduction from a fixed seed.
+The 256-token input limit can discard watermark-bearing code in long files, which is consistent with, but does not by itself prove, the lower accuracy on larger buckets. Training and neural inference may depend on Python, PyTorch, and hardware, so a fresh training run need not reproduce the released checkpoint bit for bit.

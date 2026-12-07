@@ -1,0 +1,22 @@
+{
+ "modules": 1000,
+ "analyzed": 1000,
+ "median_bits": 44.0,
+ "reach_32": 596,
+ "pct_reach_32": 59.6,
+ "carry_label": 522,
+ "pct_carry_of_all": 52.2,
+ "votes_per_bit_carry": 4.37,
+ "per_library_reach_32": {
+  "pygments": 29,
+  "numpy": 58,
+  "pandas": 83,
+  "pip": 59,
+  "pyasn1-modules": 29,
+  "sqlalchemy": 81,
+  "scipy": 80,
+  "mcp": 58,
+  "huggingface_hub": 65,
+  "dnspython": 54
+ }
+}

@@ -1,0 +1,157 @@
+%% paper_table3
+No attack & \textbf{100.0} & 90.2 & \textbf{100.0} \\
+Rename 2 & 0.0 & 24.2 & \textbf{96.7} \\
+Rename 4 & 0.0 & 23.5 & \textbf{96.1} \\
+Rename 8 & 0.0 & \textbf{22.9} & 1.3 \\
+\midrule
+aug\_assign & 0.0 & \textbf{85.6} & 83.7 \\
+compare\_dir & 0.0 & \textbf{88.9} & 77.8 \\
+equality\_dir & 0.0 & \textbf{72.5} & 46.4 \\
+list\_comp & 0.0 & \textbf{88.9} & 79.7 \\
+ternary & 0.0 & 90.2 & \textbf{98.7} \\
+operand\_order & 0.0 & \textbf{88.2} & 54.9 \\
+empty\_coll & 0.0 & \textbf{88.2} & 79.1 \\
+none\_check & 0.0 & 90.2 & \textbf{100.0} \\
+% shared n=153; ACW on its own 250-file sample
+
+%% paper_table2
+No attack & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Rename 2 & 97.1 & 99.5 & 98.0 & \textbf{100.0} & \textbf{100.0} \\
+Rename 4 & 96.6 & 99.5 & 98.0 & \textbf{100.0} & \textbf{100.0} \\
+Rename 8 & 1.7 & 96.4 & 98.0 & 99.6 & \textbf{100.0} \\
+Rename 16 & 0.0$^\dagger$ & 0.0$^\dagger$ & 17.2$^\dagger$ & 98.3$^\dagger$ & \textbf{100.0}$^\dagger$ \\
+Rename 32 & -- & -- & 0.0$^\dagger$ & 41.8$^\dagger$ & \textbf{97.3}$^\dagger$ \\
+\midrule
+aug\_assign & 84.0 & 85.5 & 83.8 & 98.0 & \textbf{100.0} \\
+compare\_dir & 77.1 & 61.7 & 60.4 & \textbf{94.8} & 93.6 \\
+equality\_dir & 52.0 & 57.5 & 53.8 & 90.3 & \textbf{92.8} \\
+list\_comp & 80.6 & 83.4 & 75.1 & \textbf{99.6} & 99.2 \\
+ternary & 98.9 & 95.3 & 97.0 & \textbf{100.0} & \textbf{100.0} \\
+operand\_order & 57.7 & 51.3 & 48.7 & \textbf{86.3} & 85.9 \\
+empty\_coll & 81.7 & 81.3 & 74.6 & \textbf{99.6} & 98.4 \\
+none\_check & \textbf{100.0} & 99.5 & 98.0 & 99.2 & 98.8 \\
+% n admitted: 175, 193, 197, 248, 249. Daggered: Rename 16 D32 n=14, D40 n=115, D56 n=180, D88 n=237, D152 n=246; Rename 32 D56 n=15, D88 n=153, D152 n=225
+
+%% crossdataset
+\begin{tabular}{lrrrrr}
+\toprule
+Attack & ${D}_{32}$ (1.06) & ${D}_{40}$ (1.28) & ${D}_{56}$ (1.83) & ${D}_{88}$ (2.88) & ${D}_{152}$ (5.19) \\
+\midrule
+No attack & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+Rename 2 & 97.1 & 97.5 & 96.8 & \textbf{100.0} & \textbf{100.0} \\
+Rename 4 & 96.6 & 94.7 & 95.1 & \textbf{100.0} & \textbf{100.0} \\
+Rename 8 & 1.7 & 7.0 & 52.2 & 99.6 & \textbf{100.0} \\
+Rename 16 & 0.0$^\dagger$ & 0.0$^\dagger$ & 22.5$^\dagger$ & 98.3$^\dagger$ & \textbf{100.0}$^\dagger$ \\
+\midrule
+aug\_assign & 84.0 & 95.9 & 95.5 & 98.0 & \textbf{100.0} \\
+compare\_dir & 77.1 & 84.8 & \textbf{95.5} & 94.8 & 93.6 \\
+equality\_dir & 52.0 & 76.1 & 87.4 & 90.3 & \textbf{92.8} \\
+list\_comp & 80.6 & 91.4 & 99.6 & \textbf{99.6} & 99.2 \\
+ternary & 98.9 & 98.4 & 99.6 & \textbf{100.0} & \textbf{100.0} \\
+operand\_order & 57.7 & 71.2 & 81.0 & \textbf{86.3} & 85.9 \\
+empty\_coll & 81.7 & 91.4 & 98.0 & \textbf{99.6} & 98.4 \\
+none\_check & \textbf{100.0} & \textbf{100.0} & 99.6 & 99.2 & 98.8 \\
+\bottomrule
+\end{tabular}
+% n admitted per column: 175, 243, 247, 248, 249. Daggered cells: Rename 16 $n{=}$14 on ${D}_{32}$, 110 on ${D}_{40}$, 204 on ${D}_{56}$, 237 on ${D}_{88}$, 246 on ${D}_{152}$
+
+%% llm_real
+\begin{tabular}{lrr}
+\toprule
+Attack & GPT-4.1 (88.7 bits) & Llama-4 (50.4 bits) \\
+\midrule
+No attack & 100.0 & 100.0 \\
+Rename 2 & 98.4 & \textbf{100.0} \\
+Rename 4 & 92.2 & \textbf{98.7} \\
+Rename 8 & \textbf{60.1} & 25.0 \\
+Rename 16 & \textbf{57.4}$^\dagger$ & 18.2$^\dagger$ \\
+\midrule
+aug\_assign & \textbf{97.5} & 93.5 \\
+compare\_dir & \textbf{95.1} & 88.8 \\
+equality\_dir & \textbf{94.7} & 76.7 \\
+list\_comp & \textbf{97.9} & 94.4 \\
+ternary & \textbf{99.6} & 99.1 \\
+operand\_order & \textbf{90.1} & 83.6 \\
+empty\_coll & \textbf{99.2} & 95.3 \\
+none\_check & \textbf{100.0} & 99.1 \\
+\bottomrule
+\end{tabular}
+% n admitted: GPT-4.1 243, Llama-4 232. Daggered: Rename 16 $n{=}$209 for GPT-4.1, 148 for Llama-4
+
+%% stone
+No attack & 0.869 & 42.8\% & 60.4\% & 100.0 \\
+Rename 2 & 0.863 & 40.6\% & 56.8\% & 98.0 \\
+Rename 4 & 0.856 & 39.6\% & 55.7\% & 98.0 \\
+Rename 8 & 0.855 & 39.5\% & 55.4\% & 98.0 \\
+\midrule
+aug\_assign & 0.850 & 39.6\% & 56.2\% & 83.8 \\
+compare\_dir & 0.850 & 39.5\% & 56.2\% & 60.4 \\
+equality\_dir & 0.851 & 39.5\% & 56.2\% & 53.8 \\
+list\_comp & 0.850 & 39.6\% & 56.2\% & 75.1 \\
+ternary & 0.850 & 39.6\% & 56.2\% & 97.0 \\
+operand\_order & 0.850 & 39.6\% & 56.3\% & 48.7 \\
+empty\_coll & 0.850 & 39.6\% & 56.2\% & 74.6 \\
+none\_check & 0.850 & 39.6\% & 56.2\% & 98.0 \\
+% ours n=197 admitted D56 files at t=8
+
+%% graduated
+${D}_{32}$ & 184 & 1.06 & 100.0 & 7.6 & 0.0 & 0.0 & 0.0 \\
+${D}_{40}$ & 246 & 1.28 & 100.0 & 14.6 & 1.6 & 0.0 & 0.0 \\
+${D}_{56}$ & 238 & 1.83 & 100.0 & 40.3 & 4.2 & 0.0 & 0.0 \\
+${D}_{88}$ & 248 & 2.88 & 100.0 & 78.6 & 22.2 & 0.4 & 0.0 \\
+${D}_{152}$ & 249 & 5.19 & 100.0 & 83.9 & 47.8 & 9.2 & 0.4 \\
+
+%% datasets
+${D}_{32}$ & 175 & 12.1 & 9.6 & 33.8 & 37.7 \\
+${D}_{40}$ & 243 & 15.0 & 11.1 & 41.0 & 53.4 \\
+${D}_{56}$ & 247 & 20.6 & 17.3 & 58.6 & 73.2 \\
+${D}_{88}$ & 248 & 33.2 & 25.9 & 92.3 & 125.9 \\
+${D}_{152}$ & 249 & 57.0 & 52.2 & 166.2 & 453.2 \\
+GPT-4.1 & 243 & 33.3 & 22.2 & 88.7 & 112.2 \\
+Llama-4 & 232 & 18.6 & 13.1 & 50.4 & 60.8 \\
+
+%% distribution
+${D}_{32}$ & 26 & 32 & 34 & 35 & 39 & 2.1 \\
+${D}_{40}$ & 28 & 37 & 41 & 44 & 55 & 5.0 \\
+${D}_{56}$ & 37 & 52 & 57 & 65 & 85 & 9.1 \\
+${D}_{88}$ & 46 & 81 & 90 & 100 & 151 & 16.0 \\
+${D}_{152}$ & 27 & 137 & 154 & 187 & 399 & 68.4 \\
+GPT-4.1 & 32 & 52 & 76 & 111 & 375 & 49.5 \\
+Llama-4 & 28 & 38 & 46 & 58 & 131 & 17.1 \\
+
+%% timing
+2 & ${D}_{32}$ & 100 & 33 $\pm$ 12 & 11 $\pm$ 4 \\
+4 & ${D}_{40}$ & 100 & 52 $\pm$ 20 & 16 $\pm$ 6 \\
+8 & ${D}_{56}$ & 100 & 82 $\pm$ 37 & 23 $\pm$ 8 \\
+
+%% llm_rewrite
+GPT-4.1 & 0.0\% & 186/230 & 0/186 \\
+GPT-4o-mini & 0.4\% & 147/230 & 1/147 \\
+Qwen2.5-Coder-32B & 0.4\% & 128/230 & 0/128 \\
+Qwen3-Coder-30B & 1.6\% & 157/230 & 2/157 \\
+GPT-3.5-turbo & 32.8\% & 126/230 & 37/126 \\
+
+%% baseline_datasets
+${D}_{32}$ & 153 & 100.0 & 90.2 & \textbf{100.0} & 0.0 & 24.2 & \textbf{96.7} \\
+${D}_{40}$ & 215 & 100.0 & 86.5 & \textbf{100.0} & 0.0 & 21.4 & \textbf{97.2} \\
+${D}_{56}$ & 238 & 100.0 & 79.4 & \textbf{100.0} & 0.0 & 18.9 & \textbf{96.6} \\
+${D}_{88}$ & 240 & 100.0 & 70.0 & \textbf{100.0} & 0.0 & 12.9 & \textbf{100.0} \\
+${D}_{152}$ & 245 & 98.4 & 55.5 & \textbf{100.0} & 0.0 & 13.9 & \textbf{100.0} \\
+GPT-4.1 & 236 & 99.6 & 88.1 & \textbf{100.0} & 0.0 & 22.5 & \textbf{98.3} \\
+Llama-4 & 222 & 100.0 & 87.8 & \textbf{100.0} & 0.0 & 19.8 & \textbf{100.0} \\
+
+%% baselines_full
+No attack & 100.0 & 100.0 & 100.0 & 100.0 & 98.4 & 90.2 & 86.5 & 79.4 & 70.0 & 55.5 & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} \\
+Rename 2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 24.2 & 21.4 & 18.9 & 12.9 & 13.9 & \textbf{96.7} & \textbf{97.2} & \textbf{96.6} & \textbf{100.0} & \textbf{100.0} \\
+Rename 4 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 23.5 & 21.4 & 19.7 & 12.9 & 14.3 & \textbf{96.1} & \textbf{94.0} & \textbf{95.0} & \textbf{100.0} & \textbf{100.0} \\
+Rename 8 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & \textbf{22.9} & \textbf{21.9} & 19.7 & 13.3 & 14.3 & 1.3 & 5.1 & \textbf{50.8} & \textbf{99.6} & \textbf{100.0} \\
+\midrule
+aug\_assign & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{85.6} & 78.6 & 75.2 & 68.8 & 52.2 & 83.7 & \textbf{95.3} & \textbf{95.4} & \textbf{97.9} & \textbf{100.0} \\
+compare\_dir & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{88.9} & 84.2 & 79.8 & 66.7 & 54.3 & 77.8 & \textbf{85.1} & \textbf{95.8} & \textbf{94.6} & \textbf{93.5} \\
+equality\_dir & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{72.5} & 69.3 & 64.3 & 55.4 & 47.8 & 46.4 & \textbf{73.5} & \textbf{87.0} & \textbf{90.0} & \textbf{92.7} \\
+list\_comp & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{88.9} & 84.7 & 78.2 & 67.1 & 55.1 & 79.7 & \textbf{90.2} & \textbf{99.6} & \textbf{99.6} & \textbf{99.2} \\
+ternary & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & 90.2 & 86.5 & 79.4 & 70.0 & 54.7 & \textbf{98.7} & \textbf{98.1} & \textbf{99.6} & \textbf{100.0} & \textbf{100.0} \\
+operand\_order & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{88.2} & \textbf{80.0} & 77.3 & 67.5 & 52.7 & 54.9 & 68.8 & \textbf{80.3} & \textbf{85.8} & \textbf{85.7} \\
+empty\_coll & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & \textbf{88.2} & 84.2 & 78.6 & 69.2 & 55.1 & 79.1 & \textbf{91.6} & \textbf{97.9} & \textbf{99.6} & \textbf{98.4} \\
+none\_check & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & 90.2 & 86.0 & 79.4 & 67.9 & 54.7 & \textbf{100.0} & \textbf{100.0} & \textbf{99.6} & \textbf{99.2} & \textbf{98.8} \\
+% shared n: D32 153, D40 215, D56 238, D88 240, D152 245, GPT-4.1 236, Llama-4 222

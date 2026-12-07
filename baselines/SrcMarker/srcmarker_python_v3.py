@@ -76,21 +76,18 @@ from core.ast_utils import (
     is_embeddable,
 )
 
-try:
-    from evaluation_mc_codenet import (
-        attack_rename,
-        attack_aug_assign,
-        attack_compare_dir,
-        attack_equality_dir,
-        attack_list_comp,
-        attack_ternary,
-        attack_none_check,
-        attack_empty_coll,
-        attack_operand_order,
-    )
-    _ATTACKS_AVAILABLE = True
-except ImportError:
-    _ATTACKS_AVAILABLE = False
+from eval.attacks import (
+    attack_rename,
+    attack_aug_assign,
+    attack_compare_dir,
+    attack_equality_dir,
+    attack_list_comp,
+    attack_ternary,
+    attack_none_check,
+    attack_empty_coll,
+    attack_operand_order,
+)
+_ATTACKS_AVAILABLE = True
 
 import re
 _TOKEN_RE = re.compile(r"\w+|[^\w\s]")

@@ -1,2 +1,2 @@
-# Python 3.12.14. The core, offline replay, and result validator use only stdlib.
-# Optional workflows have separate pinned requirement files.
+# Python 3.12.14. The watermark core, the tests, and most experiments use only the standard library.
+# experiments/run_null.py needs numpy (requirements-experiments.txt); baselines and tools have their own files.

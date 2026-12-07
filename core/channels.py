@@ -24,6 +24,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import List, Optional
 
+from . import guards as _G
+
 
 # ── Site descriptor ──────────────────────────────────────────────────────────
 
@@ -87,12 +89,14 @@ def _is_augmentable_assign(node: ast.AST) -> bool:
     if not isinstance(v.left, ast.Name): return False
     if v.left.id != t.id: return False
     if type(v.op) not in _BINOP_TO_AUG: return False
-    return True
+    return _G.allow_augmentable_assign(node) if _G.is_active() else True
 
 def _is_aug_assign_node(node: ast.AST) -> bool:
-    return (isinstance(node, ast.AugAssign)
+    if not (isinstance(node, ast.AugAssign)
             and isinstance(node.target, ast.Name)
-            and type(node.op) in _BINOP_TO_AUG)
+            and type(node.op) in _BINOP_TO_AUG):
+        return False
+    return _G.allow_aug_assign_node(node) if _G.is_active() else True
 
 
 # ── NestedCond ───────────────────────────────────────────────────────────────
@@ -106,6 +110,7 @@ def _is_splittable_merged(node: ast.AST) -> bool:
     return True
 
 def _is_mergeable_nested(node: ast.AST) -> bool:
+    if _G.is_active(): return False  # disabled channel: no normalization under guards
     if not isinstance(node, ast.If): return False
     if node.orelse: return False
     if len(node.body) != 1: return False
@@ -118,6 +123,7 @@ def _has_exit_in_body(body: list) -> bool:
     return bool(body) and isinstance(body[-1], _EXIT_TYPES)
 
 def _is_removable_else(node: ast.AST) -> bool:
+    if _G.is_active(): return False  # disabled channel: no normalization under guards
     if not isinstance(node, ast.If): return False
     if not node.orelse: return False
     if len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If): return False
@@ -244,7 +250,7 @@ def _is_reorderable_binop(node: ast.AST) -> bool:
     right_type = type(node.right).__name__
     # Different top-level types → safe (type name determines order, stable)
     if left_type != right_type:
-        return True
+        return _G.allow_binop(node) if _G.is_active() else True
     # Same type → SKIP (ordering can become unstable after nested swaps)
     return False
 
@@ -895,6 +901,7 @@ class _StmtNormalizer(ast.NodeTransformer):
         return node
 
 
+@_G.source_ctx
 def normalize_statements(source: str) -> str:
     """Normalize only STATEMENT-level channels (aug_assign, nested_cond, else_return)."""
     try:
@@ -906,6 +913,7 @@ def normalize_statements(source: str) -> str:
     return ast.unparse(tree)
 
 
+@_G.source_ctx
 def normalize_expressions(source: str) -> str:
     """Normalize only EXPRESSION-level channels (compare_dir, operand_order)."""
     try:
@@ -917,6 +925,7 @@ def normalize_expressions(source: str) -> str:
     return ast.unparse(tree)
 
 
+@_G.source_ctx
 def normalize_structural(source: str) -> str:
     """Normalize all channels: statements first, then expressions."""
     source = normalize_statements(source)
@@ -983,6 +992,7 @@ def _dfs_walk_sites(tree: ast.AST, on_stmt_site, on_expr_site):
 # Site extraction
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_G.source_ctx
 def extract_structural_sites(source: str) -> List[Site]:
     """
     Extract all structural + expression-level sites from CANONICAL source.
@@ -1037,6 +1047,7 @@ def extract_structural_sites(source: str) -> List[Site]:
 # Apply transforms (embed)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_G.source_ctx
 def apply_structural_transforms(source: str, assignments: dict) -> str:
     """
     Apply bit assignments to all sites (statement + expression level).
@@ -1142,6 +1153,7 @@ def apply_structural_transforms(source: str, assignments: dict) -> str:
 # Read bits (detect)
 # ══════════════════════════════════════════════════════════════════════════════
 
+@_G.source_ctx
 def read_structural_bits(source: str) -> List[Optional[int]]:
     """
     Read current bit values from all sites in source.
@@ -1166,6 +1178,7 @@ def read_structural_bits(source: str) -> List[Optional[int]]:
     return values
 
 
+@_G.source_ctx
 def read_structural_bits_parallel(canonical_source: str,
                                    watermarked_source: str) -> List[Optional[int]]:
     """

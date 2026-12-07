@@ -7,7 +7,7 @@ Evaluates STONE watermark robustness against:
   - operand_order  : commutative-operand reordering
   - struct_all     : all 8 structural channels normalized (canonical form)
 
-Uses the canonical attack implementations from watermark_new/evaluation_mc_codenet.py
+Uses the attack implementations in eval/attacks.py
 so the attacks exactly match the suite applied to our system and baselines.
 
 Usage:
@@ -30,17 +30,16 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, '..', '..'))
 sys.path.insert(0, SCRIPT_DIR)
 sys.path.insert(0, REPO_ROOT)             # for core.* imports if needed
-sys.path.insert(0, os.path.join(REPO_ROOT, 'eval'))  # for evaluation_mc_codenet
 
 from watermark.auto_watermark import STONEAutoWatermark
 from utils.transformers_config import TransformersConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from evalplus.data import get_human_eval_plus
 
-# ── Canonical attack helpers (from watermark_new/evaluation_mc_codenet.py) ────
+# ── Attack helpers (eval/attacks.py) ────
 # Using the same implementations applied to our system and all baselines,
 # so STONE is compared on a level playing field.
-from evaluation_mc_codenet import (
+from eval.attacks import (
     attack_rename       as _attack_rename_canonical,
     attack_aug_assign,
     attack_compare_dir,

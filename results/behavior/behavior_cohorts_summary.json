@@ -1,0 +1,50 @@
+{
+ "D32": {
+  "tested": 160,
+  "same_output": 160,
+  "originally_passing": 151,
+  "still_passing": 151
+ },
+ "D40": {
+  "tested": 174,
+  "same_output": 174,
+  "originally_passing": 163,
+  "still_passing": 163
+ },
+ "D56": {
+  "tested": 174,
+  "same_output": 174,
+  "originally_passing": 166,
+  "still_passing": 166
+ },
+ "D88": {
+  "tested": 233,
+  "same_output": 233,
+  "originally_passing": 228,
+  "still_passing": 228
+ },
+ "D152": {
+  "tested": 187,
+  "same_output": 187,
+  "originally_passing": 167,
+  "still_passing": 167
+ },
+ "gpt41": {
+  "tested": 222,
+  "same_output": 222,
+  "originally_passing": 108,
+  "still_passing": 108
+ },
+ "llama4": {
+  "tested": 149,
+  "same_output": 149,
+  "originally_passing": 30,
+  "still_passing": 30
+ },
+ "all": {
+  "tested": 1299,
+  "same_output": 1299,
+  "originally_passing": 1013,
+  "still_passing": 1013
+ }
+}

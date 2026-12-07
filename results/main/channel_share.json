@@ -1,0 +1,16 @@
+{
+ "set": "D56",
+ "t": 8,
+ "files": 197,
+ "structural_sites": 3552,
+ "share_pct": {
+  "operand_order": 31.1,
+  "equality_dir": 27.0,
+  "compare_dir": 17.8,
+  "empty_coll": 8.6,
+  "list_comp": 7.1,
+  "aug_assign": 5.9,
+  "none_check": 1.7,
+  "ternary": 0.7
+ }
+}

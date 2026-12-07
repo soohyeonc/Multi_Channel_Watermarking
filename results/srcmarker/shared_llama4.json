@@ -1,0 +1,501 @@
+{
+  "cohort": "llama4",
+  "note": "Ours: guarded embedder, exact decoder, evaluation key, t=2. SrcMarker-Py: released checkpoint.",
+  "admitted_ours": 232,
+  "srcmarker_embedded": 222,
+  "shared": 222,
+  "shared_files": [
+    "llama4_code_p00395",
+    "llama4_code_p00640",
+    "llama4_code_p00648",
+    "llama4_code_p00651",
+    "llama4_code_p00652",
+    "llama4_code_p00683",
+    "llama4_code_p00684",
+    "llama4_code_p00690",
+    "llama4_code_p00692",
+    "llama4_code_p00697",
+    "llama4_code_p00699",
+    "llama4_code_p00703",
+    "llama4_code_p00708",
+    "llama4_code_p00714",
+    "llama4_code_p00718",
+    "llama4_code_p00719",
+    "llama4_code_p00720",
+    "llama4_code_p00724",
+    "llama4_code_p00725",
+    "llama4_code_p00727",
+    "llama4_code_p00729",
+    "llama4_code_p00730",
+    "llama4_code_p00731",
+    "llama4_code_p00737",
+    "llama4_code_p00739",
+    "llama4_code_p00743",
+    "llama4_code_p00745",
+    "llama4_code_p00749",
+    "llama4_code_p00750",
+    "llama4_code_p00752",
+    "llama4_code_p00763",
+    "llama4_code_p00765",
+    "llama4_code_p00766",
+    "llama4_code_p00768",
+    "llama4_code_p00769",
+    "llama4_code_p00773",
+    "llama4_code_p00775",
+    "llama4_code_p00786",
+    "llama4_code_p00791",
+    "llama4_code_p00792",
+    "llama4_code_p00794",
+    "llama4_code_p00795",
+    "llama4_code_p00796",
+    "llama4_code_p00797",
+    "llama4_code_p00798",
+    "llama4_code_p00804",
+    "llama4_code_p00805",
+    "llama4_code_p00814",
+    "llama4_code_p00815",
+    "llama4_code_p00816",
+    "llama4_code_p00817",
+    "llama4_code_p00828",
+    "llama4_code_p00831",
+    "llama4_code_p00833",
+    "llama4_code_p00837",
+    "llama4_code_p00838",
+    "llama4_code_p00839",
+    "llama4_code_p00842",
+    "llama4_code_p00845",
+    "llama4_code_p00852",
+    "llama4_code_p00853",
+    "llama4_code_p00858",
+    "llama4_code_p00860",
+    "llama4_code_p00863",
+    "llama4_code_p00864",
+    "llama4_code_p00867",
+    "llama4_code_p00869",
+    "llama4_code_p00873",
+    "llama4_code_p00874",
+    "llama4_code_p00876",
+    "llama4_code_p00883",
+    "llama4_code_p00885",
+    "llama4_code_p00886",
+    "llama4_code_p00887",
+    "llama4_code_p00888",
+    "llama4_code_p00890",
+    "llama4_code_p00891",
+    "llama4_code_p00894",
+    "llama4_code_p00902",
+    "llama4_code_p00905",
+    "llama4_code_p00910",
+    "llama4_code_p00911",
+    "llama4_code_p00913",
+    "llama4_code_p00923",
+    "llama4_code_p00928",
+    "llama4_code_p00933",
+    "llama4_code_p00934",
+    "llama4_code_p00938",
+    "llama4_code_p00940",
+    "llama4_code_p00941",
+    "llama4_code_p00943",
+    "llama4_code_p00944",
+    "llama4_code_p00966",
+    "llama4_code_p00970",
+    "llama4_code_p00976",
+    "llama4_code_p00980",
+    "llama4_code_p00982",
+    "llama4_code_p00987",
+    "llama4_code_p01027",
+    "llama4_code_p01087",
+    "llama4_code_p01088",
+    "llama4_code_p01089",
+    "llama4_code_p01092",
+    "llama4_code_p01097",
+    "llama4_code_p01098",
+    "llama4_code_p01099",
+    "llama4_code_p01103",
+    "llama4_code_p01112",
+    "llama4_code_p01118",
+    "llama4_code_p01123",
+    "llama4_code_p01124",
+    "llama4_code_p01142",
+    "llama4_code_p01152",
+    "llama4_code_p01161",
+    "llama4_code_p01165",
+    "llama4_code_p01167",
+    "llama4_code_p01177",
+    "llama4_code_p01178",
+    "llama4_code_p01182",
+    "llama4_code_p01188",
+    "llama4_code_p01200",
+    "llama4_code_p01201",
+    "llama4_code_p01208",
+    "llama4_code_p01212",
+    "llama4_code_p01221",
+    "llama4_code_p01234",
+    "llama4_code_p01245",
+    "llama4_code_p01249",
+    "llama4_code_p01263",
+    "llama4_code_p01265",
+    "llama4_code_p01266",
+    "llama4_code_p01293",
+    "llama4_code_p01294",
+    "llama4_code_p01301",
+    "llama4_code_p01342",
+    "llama4_code_p01343",
+    "llama4_code_p01344",
+    "llama4_code_p01345",
+    "llama4_code_p01361",
+    "llama4_code_p01363",
+    "llama4_code_p01364",
+    "llama4_code_p01561",
+    "llama4_code_p01565",
+    "llama4_code_p01595",
+    "llama4_code_p01667",
+    "llama4_code_p01679",
+    "llama4_code_p01686",
+    "llama4_code_p01698",
+    "llama4_code_p01702",
+    "llama4_code_p01705",
+    "llama4_code_p01706",
+    "llama4_code_p01709",
+    "llama4_code_p01710",
+    "llama4_code_p01711",
+    "llama4_code_p01734",
+    "llama4_code_p01737",
+    "llama4_code_p01738",
+    "llama4_code_p01739",
+    "llama4_code_p01786",
+    "llama4_code_p01797",
+    "llama4_code_p01820",
+    "llama4_code_p01823",
+    "llama4_code_p01832",
+    "llama4_code_p01833",
+    "llama4_code_p01836",
+    "llama4_code_p01881",
+    "llama4_code_p01948",
+    "llama4_code_p01961",
+    "llama4_code_p01964",
+    "llama4_code_p01966",
+    "llama4_code_p02067",
+    "llama4_code_p02279",
+    "llama4_code_p02573",
+    "llama4_code_p02579",
+    "llama4_code_p02601",
+    "llama4_code_p02604",
+    "llama4_code_p02616",
+    "llama4_code_p02660",
+    "llama4_code_p02683",
+    "llama4_code_p02703",
+    "llama4_code_p02708",
+    "llama4_code_p02740",
+    "llama4_code_p02803",
+    "llama4_code_p02855",
+    "llama4_code_p02862",
+    "llama4_code_p02936",
+    "llama4_code_p02949",
+    "llama4_code_p02954",
+    "llama4_code_p03006",
+    "llama4_code_p03014",
+    "llama4_code_p03017",
+    "llama4_code_p03053",
+    "llama4_code_p03078",
+    "llama4_code_p03108",
+    "llama4_code_p03290",
+    "llama4_code_p03305",
+    "llama4_code_p03366",
+    "llama4_code_p03436",
+    "llama4_code_p03530",
+    "llama4_code_p03540",
+    "llama4_code_p03743",
+    "llama4_code_p03768",
+    "llama4_code_p03770",
+    "llama4_code_p03782",
+    "llama4_code_p03787",
+    "llama4_code_p03790",
+    "llama4_code_p03812",
+    "llama4_code_p03823",
+    "llama4_code_p03832",
+    "llama4_code_p03837",
+    "llama4_code_p03841",
+    "llama4_code_p03846",
+    "llama4_code_p03847",
+    "llama4_code_p03848",
+    "llama4_code_p03855",
+    "llama4_code_p03857",
+    "llama4_code_p03859",
+    "llama4_code_p03866",
+    "llama4_code_p03879",
+    "llama4_code_p03911",
+    "llama4_code_p03921",
+    "llama4_code_p03930"
+  ],
+  "shared_table": {
+    "no_attack": {
+      "ours": {
+        "ok": 222,
+        "n": 222,
+        "acc": 100.0
+      },
+      "srcmarker": {
+        "ok": 195,
+        "n": 222,
+        "acc": 87.8
+      }
+    },
+    "rename_2": {
+      "ours": {
+        "ok": 222,
+        "n": 222,
+        "acc": 100.0
+      },
+      "srcmarker": {
+        "ok": 44,
+        "n": 222,
+        "acc": 19.8
+      }
+    },
+    "rename_4": {
+      "ours": {
+        "ok": 219,
+        "n": 222,
+        "acc": 98.6
+      },
+      "srcmarker": {
+        "ok": 44,
+        "n": 222,
+        "acc": 19.8
+      }
+    },
+    "rename_8": {
+      "ours": {
+        "ok": 57,
+        "n": 222,
+        "acc": 25.7
+      },
+      "srcmarker": {
+        "ok": 44,
+        "n": 222,
+        "acc": 19.8
+      }
+    },
+    "aug_assign": {
+      "ours": {
+        "ok": 208,
+        "n": 222,
+        "acc": 93.7
+      },
+      "srcmarker": {
+        "ok": 186,
+        "n": 222,
+        "acc": 83.8
+      }
+    },
+    "compare_dir": {
+      "ours": {
+        "ok": 196,
+        "n": 222,
+        "acc": 88.3
+      },
+      "srcmarker": {
+        "ok": 188,
+        "n": 222,
+        "acc": 84.7
+      }
+    },
+    "equality_dir": {
+      "ours": {
+        "ok": 170,
+        "n": 222,
+        "acc": 76.6
+      },
+      "srcmarker": {
+        "ok": 156,
+        "n": 222,
+        "acc": 70.3
+      }
+    },
+    "list_comp": {
+      "ours": {
+        "ok": 211,
+        "n": 222,
+        "acc": 95.0
+      },
+      "srcmarker": {
+        "ok": 190,
+        "n": 222,
+        "acc": 85.6
+      }
+    },
+    "ternary": {
+      "ours": {
+        "ok": 220,
+        "n": 222,
+        "acc": 99.1
+      },
+      "srcmarker": {
+        "ok": 194,
+        "n": 222,
+        "acc": 87.4
+      }
+    },
+    "operand_order": {
+      "ours": {
+        "ok": 186,
+        "n": 222,
+        "acc": 83.8
+      },
+      "srcmarker": {
+        "ok": 192,
+        "n": 222,
+        "acc": 86.5
+      }
+    },
+    "empty_coll": {
+      "ours": {
+        "ok": 211,
+        "n": 222,
+        "acc": 95.0
+      },
+      "srcmarker": {
+        "ok": 180,
+        "n": 222,
+        "acc": 81.1
+      }
+    },
+    "none_check": {
+      "ours": {
+        "ok": 220,
+        "n": 222,
+        "acc": 99.1
+      },
+      "srcmarker": {
+        "ok": 194,
+        "n": 222,
+        "acc": 87.4
+      }
+    }
+  },
+  "all_admitted_ours": {
+    "no_attack": {
+      "ok": 232,
+      "n": 232,
+      "acc": 100.0
+    },
+    "rename_2": {
+      "ok": 232,
+      "n": 232,
+      "acc": 100.0
+    },
+    "rename_4": {
+      "ok": 229,
+      "n": 232,
+      "acc": 98.7
+    },
+    "rename_8": {
+      "ok": 58,
+      "n": 232,
+      "acc": 25.0
+    },
+    "aug_assign": {
+      "ok": 217,
+      "n": 232,
+      "acc": 93.5
+    },
+    "compare_dir": {
+      "ok": 206,
+      "n": 232,
+      "acc": 88.8
+    },
+    "equality_dir": {
+      "ok": 178,
+      "n": 232,
+      "acc": 76.7
+    },
+    "list_comp": {
+      "ok": 219,
+      "n": 232,
+      "acc": 94.4
+    },
+    "ternary": {
+      "ok": 230,
+      "n": 232,
+      "acc": 99.1
+    },
+    "operand_order": {
+      "ok": 194,
+      "n": 232,
+      "acc": 83.6
+    },
+    "empty_coll": {
+      "ok": 221,
+      "n": 232,
+      "acc": 95.3
+    },
+    "none_check": {
+      "ok": 230,
+      "n": 232,
+      "acc": 99.1
+    }
+  },
+  "all_embedded_srcmarker": {
+    "no_attack": {
+      "ok": 195,
+      "n": 222,
+      "acc": 87.8
+    },
+    "rename_2": {
+      "ok": 44,
+      "n": 222,
+      "acc": 19.8
+    },
+    "rename_4": {
+      "ok": 44,
+      "n": 222,
+      "acc": 19.8
+    },
+    "rename_8": {
+      "ok": 44,
+      "n": 222,
+      "acc": 19.8
+    },
+    "aug_assign": {
+      "ok": 186,
+      "n": 222,
+      "acc": 83.8
+    },
+    "compare_dir": {
+      "ok": 188,
+      "n": 222,
+      "acc": 84.7
+    },
+    "equality_dir": {
+      "ok": 156,
+      "n": 222,
+      "acc": 70.3
+    },
+    "list_comp": {
+      "ok": 190,
+      "n": 222,
+      "acc": 85.6
+    },
+    "ternary": {
+      "ok": 194,
+      "n": 222,
+      "acc": 87.4
+    },
+    "operand_order": {
+      "ok": 192,
+      "n": 222,
+      "acc": 86.5
+    },
+    "empty_coll": {
+      "ok": 180,
+      "n": 222,
+      "acc": 81.1
+    },
+    "none_check": {
+      "ok": 194,
+      "n": 222,
+      "acc": 87.4
+    }
+  }
+}

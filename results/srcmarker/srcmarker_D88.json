@@ -1,0 +1,68 @@
+{
+  "ckpt": "artifacts/srcmarker_v3/best.pt",
+  "data": "results/srcmarker/srcmarker_D88_input.json",
+  "n_embedded": 240,
+  "n_errors": 8,
+  "results": {
+    "no_attack": {
+      "ok": 168,
+      "n": 240,
+      "acc": 0.7
+    },
+    "rename_2": {
+      "ok": 31,
+      "n": 240,
+      "acc": 0.12916666666666668
+    },
+    "rename_4": {
+      "ok": 31,
+      "n": 240,
+      "acc": 0.12916666666666668
+    },
+    "rename_8": {
+      "ok": 32,
+      "n": 240,
+      "acc": 0.13333333333333333
+    },
+    "aug_assign": {
+      "ok": 165,
+      "n": 240,
+      "acc": 0.6875
+    },
+    "compare_dir": {
+      "ok": 160,
+      "n": 240,
+      "acc": 0.6666666666666666
+    },
+    "equality_dir": {
+      "ok": 133,
+      "n": 240,
+      "acc": 0.5541666666666667
+    },
+    "list_comp": {
+      "ok": 161,
+      "n": 240,
+      "acc": 0.6708333333333333
+    },
+    "ternary": {
+      "ok": 168,
+      "n": 240,
+      "acc": 0.7
+    },
+    "operand_order": {
+      "ok": 162,
+      "n": 240,
+      "acc": 0.675
+    },
+    "empty_coll": {
+      "ok": 166,
+      "n": 240,
+      "acc": 0.6916666666666667
+    },
+    "none_check": {
+      "ok": 163,
+      "n": 240,
+      "acc": 0.6791666666666667
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "random_messages": 2000,
+ "distinct_valid_labels": 1954,
+ "2": {
+  "files": 35551,
+  "errors": 0,
+  "decoded_any_label": 8773,
+  "target_matches": 0,
+  "random_label_matches": 13,
+  "random_label_match_pct": 0.037,
+  "most_common": [
+   [
+    "aaaa",
+    5652
+   ],
+   [
+    "qaWh",
+    87
+   ],
+   [
+    "qqaa",
+    43
+   ]
+  ]
+ },
+ "4": {
+  "files": 35551,
+  "errors": 0,
+  "decoded_any_label": 7770,
+  "target_matches": 0,
+  "random_label_matches": 5,
+  "random_label_match_pct": 0.014,
+  "most_common": [
+   [
+    "aaaa",
+    5046
+   ],
+   [
+    "dGqm",
+    94
+   ],
+   [
+    "bqGi",
+    71
+   ]
+  ]
+ },
+ "8": {
+  "files": 35551,
+  "errors": 0,
+  "decoded_any_label": 8647,
+  "target_matches": 0,
+  "random_label_matches": 16,
+  "random_label_match_pct": 0.045,
+  "most_common": [
+   [
+    "aaaa",
+    6107
+   ],
+   [
+    "Ab_d",
+    142
+   ],
+   [
+    "XL",
+    121
+   ]
+  ]
+ }
+}

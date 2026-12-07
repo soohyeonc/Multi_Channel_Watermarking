@@ -1,0 +1,60 @@
+{
+ "status": {
+  "ok": 1286,
+  "skip_generated": 16,
+  "skip_capacity": 758,
+  "skip_size": 319,
+  "skip_parse": 2,
+  "skip_format_only": 324
+ },
+ "evaluated": 1286,
+ "survival": 73.9,
+ "carriers_unchanged": {
+  "share": 58.9,
+  "survival": 99.6
+ },
+ "losses": 336,
+ "losses_adding_or_removing_variables": 319,
+ "per_library": {
+  "pygments": {
+   "n": 48,
+   "survival": 97.9
+  },
+  "numpy": {
+   "n": 35,
+   "survival": 91.4
+  },
+  "pandas": {
+   "n": 121,
+   "survival": 72.7
+  },
+  "pip": {
+   "n": 216,
+   "survival": 69.9
+  },
+  "pyasn1-modules": {
+   "n": 61,
+   "survival": 91.8
+  },
+  "sqlalchemy": {
+   "n": 77,
+   "survival": 57.1
+  },
+  "scipy": {
+   "n": 200,
+   "survival": 91.0
+  },
+  "mcp": {
+   "n": 166,
+   "survival": 53.0
+  },
+  "huggingface_hub": {
+   "n": 189,
+   "survival": 66.1
+  },
+  "dnspython": {
+   "n": 173,
+   "survival": 79.2
+  }
+ }
+}

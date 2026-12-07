@@ -2,13 +2,13 @@
 
 This adapter applies 35 named Sourcery refactorings, four upstream AST reorderings, five autopep8 rule groups, and indentation normalization. Embedding repeats the pipeline up to five times to seek a fixed point. Detection applies one round and checks whether the file hash changes. This is a presence test rather than payload recovery.
 
-The evaluated conditions are no attack, `rename_2`, `rename_4`, `rename_8`, and eight structural attacks. Archived aggregates are in `results/baselines/acw/`. They are retained as historical observations; the release does not include per-file ACW outputs or an offline copy of Sourcery's engine.
+The evaluated conditions are no attack, `rename_2`, `rename_4`, `rename_8`, and eight structural attacks. The paper's ACW numbers come from the aggregates in `results/baselines/acw/`, one 250-file sample per evaluation set. Per-file ACW outputs and an offline copy of Sourcery's engine are not available.
 
 ## Required setup
 
 ```bash
 python -m pip install -r requirements-acw.txt
-python scripts/fetch_acw_helpers.py
+python baselines/ACW/fetch_acw_helpers.py
 python baselines/ACW/acw_baseline_full.py --check-dependencies
 ```
 
@@ -22,4 +22,4 @@ python baselines/ACW/acw_baseline_full.py \
   --out run_outputs/acw --prefix acw_D32
 ```
 
-The adapter now fails on missing dependencies, failed service commands, timeouts, or zero completed examples. Previously these could be silently interpreted as failed embedding or negative detection. Fresh output records attempted and skipped counts. Do not replace archived scores with a run whose transformations failed.
+The adapter fails on missing dependencies, failed service commands, timeouts, or zero completed examples, and fresh output records attempted and skipped counts.

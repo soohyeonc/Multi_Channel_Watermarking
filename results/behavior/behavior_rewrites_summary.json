@@ -1,0 +1,32 @@
+{
+ "gpt35": {
+  "tested": 230,
+  "behavior_preserved": 126,
+  "survival_all": "75/230",
+  "survival_preserved": "37/126"
+ },
+ "gpt4omini": {
+  "tested": 230,
+  "behavior_preserved": 147,
+  "survival_all": "1/230",
+  "survival_preserved": "1/147"
+ },
+ "gpt41": {
+  "tested": 230,
+  "behavior_preserved": 186,
+  "survival_all": "0/230",
+  "survival_preserved": "0/186"
+ },
+ "qwen25": {
+  "tested": 230,
+  "behavior_preserved": 128,
+  "survival_all": "0/230",
+  "survival_preserved": "0/128"
+ },
+ "qwen3": {
+  "tested": 230,
+  "behavior_preserved": 157,
+  "survival_all": "4/230",
+  "survival_preserved": "2/157"
+ }
+}

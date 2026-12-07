@@ -1,0 +1,86 @@
+{
+ "no_attack": {
+  "auroc": 0.8691,
+  "tpr_at_fpr_1": 42.8,
+  "tpr_at_fpr_5": 60.4,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "rename_2": {
+  "auroc": 0.8634,
+  "tpr_at_fpr_1": 40.6,
+  "tpr_at_fpr_5": 56.8,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "rename_4": {
+  "auroc": 0.8556,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 55.7,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "rename_8": {
+  "auroc": 0.8552,
+  "tpr_at_fpr_1": 39.5,
+  "tpr_at_fpr_5": 55.4,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "aug_assign": {
+  "auroc": 0.85,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "compare_dir": {
+  "auroc": 0.8501,
+  "tpr_at_fpr_1": 39.5,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "equality_dir": {
+  "auroc": 0.8507,
+  "tpr_at_fpr_1": 39.5,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "list_comp": {
+  "auroc": 0.8501,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "ternary": {
+  "auroc": 0.8501,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "operand_order": {
+  "auroc": 0.8498,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.3,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "empty_coll": {
+  "auroc": 0.8501,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ },
+ "none_check": {
+  "auroc": 0.8501,
+  "tpr_at_fpr_1": 39.6,
+  "tpr_at_fpr_5": 56.2,
+  "n_pos": 820,
+  "n_neg": 820
+ }
+}

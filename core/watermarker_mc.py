@@ -42,6 +42,7 @@ from .message import (
 )
 from .reed_solomon import rs_encode as rs_encode_compact, rs_decode_erasures as rs_decode_erasures_compact
 from . import rs_gf16
+from . import guards as _G
 
 
 # ── Bit / symbol helpers ──────────────────────────────────────────────────────
@@ -272,6 +273,7 @@ class MultiChannelWatermarker:
         fixed_capacity: bool = False,
         code: str = 'compact',
         assignment: str = 'coverage',
+        guards: bool = True,
     ) -> None:
         """
         Args (additions):
@@ -282,11 +284,15 @@ class MultiChannelWatermarker:
                                        Codeword = (6 + 2t) × 4 = 24 + 8t bits.
                                        Provable MDS: ≤ 2t symbol erasures.
                                        Supports t ∈ {2, 4} only (block length cap).
+          guards: enforce the binding and type guards of core.guards, so that
+                  every transformation preserves behavior; a file is accepted
+                  only if its guarded embedding round-trips.
         """
         self.key  = key or default_key()
         if assignment not in ('coverage', 'uniform_legacy'):
             raise ValueError(f'unknown assignment profile: {assignment}')
         self.assignment = assignment
+        self.guards = guards
         self._assign_bits = (_compute_bit_assignment if assignment == 'coverage'
                              else _compute_uniform_bit_assignment)
         self.t    = t
@@ -367,6 +373,17 @@ class MultiChannelWatermarker:
     # ── Embed ─────────────────────────────────────────────────────────────
 
     def embed(self, source: str, model_name: str) -> Tuple[str, MCEmbedManifest]:
+        with _G.enabled(self.guards):
+            marked, manifest = self._embed_impl(source, model_name)
+        if self.guards:
+            # frozen placeholders carry no bits, so admit only files that round-trip
+            r = self.detect(marked)
+            if not (r.success and r.recovered_name == model_name):
+                raise ValueError('Insufficient effective capacity under guards: '
+                                 'the guarded embedding does not round-trip.')
+        return marked, manifest
+
+    def _embed_impl(self, source: str, model_name: str) -> Tuple[str, MCEmbedManifest]:
         """
         Watermark *source* with *model_name*.
 
@@ -466,6 +483,10 @@ class MultiChannelWatermarker:
     # ── Detect ────────────────────────────────────────────────────────────
 
     def detect(self, source: str) -> MCDetectionResult:
+        with _G.enabled(self.guards):
+            return self._detect_with_votes(source)[0]
+
+    def _detect_with_votes(self, source: str):
         """
         Extract watermark from *source* using majority-vote spread-spectrum detection.
 
@@ -476,6 +497,8 @@ class MultiChannelWatermarker:
           4. Read each site; accumulate votes per bit position
           5. Majority vote → hard bits → RS decode → model name
         """
+        det_ctx = _G.ctx_of(source) if _G.is_active() else None
+
         # 1. Canonical source
         source_canonical = normalize_structural(source)
         vars_c = extract_variables(source_canonical, embeddable_only=False)
@@ -514,7 +537,7 @@ class MultiChannelWatermarker:
                 t=self.t, n_total_bits=0, n_var_bits_ok=0,
                 n_struct_bits_ok=0, confidence=0.0,
                 channel_survival={}, avg_votes=0.0,
-            )
+            ), {}
 
         # Read structural bits (canonical tree for IDs, var-only for values)
         struct_bits = read_structural_bits_parallel(source_canonical, source_var_only)
@@ -544,7 +567,8 @@ class MultiChannelWatermarker:
             if site.channel == ChannelType.VARIABLE:
                 channel_counts[ch][0] += 2
                 actual = var_actual_map.get(site.var_name, site.var_name)
-                conv   = detect_convention(actual)
+                conv   = (None if det_ctx is not None and det_ctx.blocks(actual)
+                          else detect_convention(actual))
                 site_reads.append((site, bit_positions, conv))
                 if conv is not None:
                     channel_counts[ch][1] += 2
@@ -618,4 +642,4 @@ class MultiChannelWatermarker:
             confidence=conf,
             channel_survival=channel_survival,
             avg_votes=avg_votes,
-        )
+        ), votes

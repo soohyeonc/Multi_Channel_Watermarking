@@ -1,0 +1,68 @@
+{
+  "ckpt": "artifacts/srcmarker_v3/best.pt",
+  "data": "results/srcmarker/srcmarker_D40_t2_input.json",
+  "n_embedded": 215,
+  "n_errors": 28,
+  "results": {
+    "no_attack": {
+      "ok": 186,
+      "n": 215,
+      "acc": 0.8651162790697674
+    },
+    "rename_2": {
+      "ok": 46,
+      "n": 215,
+      "acc": 0.21395348837209302
+    },
+    "rename_4": {
+      "ok": 46,
+      "n": 215,
+      "acc": 0.21395348837209302
+    },
+    "rename_8": {
+      "ok": 47,
+      "n": 215,
+      "acc": 0.2186046511627907
+    },
+    "aug_assign": {
+      "ok": 169,
+      "n": 215,
+      "acc": 0.786046511627907
+    },
+    "compare_dir": {
+      "ok": 181,
+      "n": 215,
+      "acc": 0.8418604651162791
+    },
+    "equality_dir": {
+      "ok": 149,
+      "n": 215,
+      "acc": 0.6930232558139535
+    },
+    "list_comp": {
+      "ok": 182,
+      "n": 215,
+      "acc": 0.8465116279069768
+    },
+    "ternary": {
+      "ok": 186,
+      "n": 215,
+      "acc": 0.8651162790697674
+    },
+    "operand_order": {
+      "ok": 172,
+      "n": 215,
+      "acc": 0.8
+    },
+    "empty_coll": {
+      "ok": 181,
+      "n": 215,
+      "acc": 0.8418604651162791
+    },
+    "none_check": {
+      "ok": 185,
+      "n": 215,
+      "acc": 0.8604651162790697
+    }
+  }
+}

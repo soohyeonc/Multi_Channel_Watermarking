@@ -1,0 +1,177 @@
+{
+ "D32": {
+  "admitted": 184,
+  "rows": [
+   {
+    "pct": 0,
+    "tested": 184,
+    "exact": 100.0
+   },
+   {
+    "pct": 10,
+    "tested": 184,
+    "exact": 7.6
+   },
+   {
+    "pct": 20,
+    "tested": 184,
+    "exact": 0.0
+   },
+   {
+    "pct": 30,
+    "tested": 184,
+    "exact": 0.0
+   },
+   {
+    "pct": 40,
+    "tested": 184,
+    "exact": 0.0
+   },
+   {
+    "pct": 50,
+    "tested": 184,
+    "exact": 0.0
+   }
+  ]
+ },
+ "D40": {
+  "admitted": 246,
+  "rows": [
+   {
+    "pct": 0,
+    "tested": 246,
+    "exact": 100.0
+   },
+   {
+    "pct": 10,
+    "tested": 246,
+    "exact": 14.6
+   },
+   {
+    "pct": 20,
+    "tested": 246,
+    "exact": 1.6
+   },
+   {
+    "pct": 30,
+    "tested": 246,
+    "exact": 0.0
+   },
+   {
+    "pct": 40,
+    "tested": 246,
+    "exact": 0.0
+   },
+   {
+    "pct": 50,
+    "tested": 246,
+    "exact": 0.0
+   }
+  ]
+ },
+ "D56": {
+  "admitted": 238,
+  "rows": [
+   {
+    "pct": 0,
+    "tested": 238,
+    "exact": 100.0
+   },
+   {
+    "pct": 10,
+    "tested": 238,
+    "exact": 40.3
+   },
+   {
+    "pct": 20,
+    "tested": 238,
+    "exact": 4.2
+   },
+   {
+    "pct": 30,
+    "tested": 238,
+    "exact": 0.0
+   },
+   {
+    "pct": 40,
+    "tested": 238,
+    "exact": 0.0
+   },
+   {
+    "pct": 50,
+    "tested": 238,
+    "exact": 0.0
+   }
+  ]
+ },
+ "D88": {
+  "admitted": 248,
+  "rows": [
+   {
+    "pct": 0,
+    "tested": 248,
+    "exact": 100.0
+   },
+   {
+    "pct": 10,
+    "tested": 248,
+    "exact": 78.6
+   },
+   {
+    "pct": 20,
+    "tested": 248,
+    "exact": 22.2
+   },
+   {
+    "pct": 30,
+    "tested": 248,
+    "exact": 0.4
+   },
+   {
+    "pct": 40,
+    "tested": 248,
+    "exact": 0.0
+   },
+   {
+    "pct": 50,
+    "tested": 248,
+    "exact": 0.0
+   }
+  ]
+ },
+ "D152": {
+  "admitted": 249,
+  "rows": [
+   {
+    "pct": 0,
+    "tested": 249,
+    "exact": 100.0
+   },
+   {
+    "pct": 10,
+    "tested": 249,
+    "exact": 83.9
+   },
+   {
+    "pct": 20,
+    "tested": 249,
+    "exact": 47.8
+   },
+   {
+    "pct": 30,
+    "tested": 249,
+    "exact": 9.2
+   },
+   {
+    "pct": 40,
+    "tested": 249,
+    "exact": 0.4
+   },
+   {
+    "pct": 50,
+    "tested": 249,
+    "exact": 0.0
+   }
+  ]
+ }
+}

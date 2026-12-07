@@ -16,6 +16,8 @@ import re
 from enum import IntEnum
 from typing import Dict, List, Optional
 
+from . import guards as _G
+
 
 # ── Convention enum ───────────────────────────────────────────────────────────
 
@@ -296,6 +298,8 @@ def extend_single_word_variables(source: str):
         (extended_source, extension_map)
         extension_map: {original_name -> extended_name}
     """
+    if _G.is_active():
+        return _extend_guarded(source)
     try:
         tree = ast.parse(source)
     except SyntaxError:
@@ -334,6 +338,36 @@ def extend_single_word_variables(source: str):
         return source, {}
 
     return rename_variables(source, extension_map), extension_map
+
+def _extend_guarded(source: str):
+    """Extension under guards: skip names with intrinsic binding roles, and pick
+    suffixes whose case- and underscore-insensitive key is unused, so later
+    convention changes can never merge two identifiers."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return source, {}
+    ctx = _G.ctx_of(source)
+    collector = _VariableCollector()
+    collector.visit(tree)
+    all_names = set(collector.seen.keys())
+    taken = {_G.key(n) for n in ctx.identifiers} | _G.BUILTIN_KEYS
+    extension_map = {}
+    for name in sorted(all_names, key=lambda n: collector.seen[n]):
+        if (name in _EXCLUDE or name.startswith('_') or is_embeddable(name)
+                or ctx.blocks_extension(name)):
+            continue
+        base = f'{name.lower()}{_infer_suffix(name, tree)}'
+        candidate, counter = base, 1
+        while (candidate in all_names or candidate in extension_map.values()
+               or _G.key(candidate) in taken):
+            candidate, counter = f'{base}_{counter}', counter + 1
+        extension_map[name] = candidate
+        taken.add(_G.key(candidate))
+    if not extension_map:
+        return source, {}
+    return _rename_unguarded(source, extension_map), extension_map
+
 
 # ── AST variable extractor ────────────────────────────────────────────────────
 
@@ -397,6 +431,11 @@ def extract_variables(source: str, embeddable_only: bool = True) -> List[str]:
     collector.visit(tree)
     names = sorted(collector.seen.keys(), key=lambda n: collector.seen[n])
     if embeddable_only:
+        if _G.is_active():
+            # frozen names keep their pool position as non-voting placeholders
+            ctx = _G.ctx_of(source)
+            return [n for n in names
+                    if is_embeddable(n) or (ctx.blocks(n) and not n.startswith('_'))]
         names = [n for n in names if is_embeddable(n)]
     return names
 
@@ -433,7 +472,15 @@ def rename_variables(source: str, rename_map: Dict[str, str]) -> str:
 
     Returns the transformed source as a string (using ast.unparse,
     so formatting will be normalised — this is acceptable for our pipeline).
+    Under guards, frozen names are never renamed.
     """
+    if _G.is_active():
+        ctx = _G.ctx_of(source)
+        rename_map = {k: v for k, v in rename_map.items() if not ctx.blocks(k)}
+    return _rename_unguarded(source, rename_map)
+
+
+def _rename_unguarded(source: str, rename_map: Dict[str, str]) -> str:
     tree = ast.parse(source)
     new_tree = _Renamer(rename_map).visit(tree)
     ast.fix_missing_locations(new_tree)

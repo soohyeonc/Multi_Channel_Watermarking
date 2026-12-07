@@ -6,6 +6,8 @@ Offline example:
 
 Cache entries are bound to both the file ID and exact watermarked source.
 Cache misses require explicit generation permission. Incompatible entries fail.
+The released caches were produced before the guards existed, so replay embeds
+with guards disabled and the uniform_legacy assignment profile.
 """
 
 import sys, os, ast, re, time, json
@@ -170,7 +172,8 @@ def main():
     parser.add_argument('--allow-api', action='store_true')
     args = parser.parse_args()
     data = json.loads(Path(args.data).read_text())
-    wm = MultiChannelWatermarker(t=args.t, code=args.code, key=experiment_key(args.curve), assignment=args.assignment)
+    wm = MultiChannelWatermarker(t=args.t, code=args.code, key=experiment_key(args.curve),
+                                 assignment=args.assignment, guards=False)
     completed = 0
     for fid, source in list(data.items())[:args.samples]:
         marked, _ = wm.embed(source, 'gpt4')

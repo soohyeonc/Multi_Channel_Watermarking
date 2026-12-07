@@ -1,0 +1,178 @@
+{
+ "black": {
+  "D32": {
+   "n": 175,
+   "changed": 152,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D40": {
+   "n": 193,
+   "changed": 184,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D56": {
+   "n": 197,
+   "changed": 193,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D88": {
+   "n": 248,
+   "changed": 247,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D152": {
+   "n": 249,
+   "changed": 248,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "gpt41": {
+   "n": 243,
+   "changed": 243,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "llama4": {
+   "n": 232,
+   "changed": 232,
+   "parse_fail": 0,
+   "exact": 100.0
+  }
+ },
+ "ruff_format": {
+  "D32": {
+   "n": 175,
+   "changed": 152,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D40": {
+   "n": 193,
+   "changed": 184,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D56": {
+   "n": 197,
+   "changed": 193,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D88": {
+   "n": 248,
+   "changed": 247,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "D152": {
+   "n": 249,
+   "changed": 248,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "gpt41": {
+   "n": 243,
+   "changed": 243,
+   "parse_fail": 0,
+   "exact": 100.0
+  },
+  "llama4": {
+   "n": 232,
+   "changed": 232,
+   "parse_fail": 0,
+   "exact": 100.0
+  }
+ },
+ "ruff_fix_default": {
+  "D32": {
+   "n": 175,
+   "changed": 120,
+   "parse_fail": 0,
+   "exact": 97.1
+  },
+  "D40": {
+   "n": 193,
+   "changed": 149,
+   "parse_fail": 0,
+   "exact": 96.4
+  },
+  "D56": {
+   "n": 197,
+   "changed": 168,
+   "parse_fail": 0,
+   "exact": 92.4
+  },
+  "D88": {
+   "n": 248,
+   "changed": 230,
+   "parse_fail": 0,
+   "exact": 98.0
+  },
+  "D152": {
+   "n": 249,
+   "changed": 240,
+   "parse_fail": 0,
+   "exact": 98.4
+  },
+  "gpt41": {
+   "n": 243,
+   "changed": 240,
+   "parse_fail": 0,
+   "exact": 99.6
+  },
+  "llama4": {
+   "n": 232,
+   "changed": 199,
+   "parse_fail": 0,
+   "exact": 99.1
+  }
+ },
+ "autopep8_default": {
+  "D32": {
+   "n": 175,
+   "changed": 131,
+   "parse_fail": 0,
+   "exact": 98.3
+  },
+  "D40": {
+   "n": 193,
+   "changed": 164,
+   "parse_fail": 0,
+   "exact": 99.5
+  },
+  "D56": {
+   "n": 197,
+   "changed": 184,
+   "parse_fail": 0,
+   "exact": 99.0
+  },
+  "D88": {
+   "n": 248,
+   "changed": 243,
+   "parse_fail": 0,
+   "exact": 99.2
+  },
+  "D152": {
+   "n": 249,
+   "changed": 245,
+   "parse_fail": 0,
+   "exact": 94.0
+  },
+  "gpt41": {
+   "n": 243,
+   "changed": 243,
+   "parse_fail": 0,
+   "exact": 99.6
+  },
+  "llama4": {
+   "n": 232,
+   "changed": 232,
+   "parse_fail": 0,
+   "exact": 100.0
+  }
+ }
+}

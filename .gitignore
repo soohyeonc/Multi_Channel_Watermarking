@@ -1,39 +1,21 @@
-# Large eval output files (50MB+ each)
-results/**/*_code.json
-results/*_code.json
-
-# Python caches
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
+*.py[cod]
 *.egg-info/
+.venv*/
 
-# Model checkpoints (large binary files)
-ckpts/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Paper: push only compiled PDFs, not the source
-paper/**
-!paper/
-!paper/**/
-!paper/**/*.pdf
-
-# Internal working directory (not pushed to public repo)
-etc/
-
-# Local regenerated experiments and optional upstream downloads
+# Local runs, downloads, and checkpoints
 run_outputs/
 .external/
-.venv*/
-dist/
+ckpts/
+*.log
+
+# Secrets
 .env
 .env.*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -28,7 +28,7 @@ sys.path.insert(0, str(_REPO_ROOT / 'eval'))
 sys.path.insert(0, str(_REPO_ROOT / '.external' / 'acw'))
 
 # Reuse our attack definitions (already parameterised)
-from evaluation_mc_codenet import (
+from eval.attacks import (
     attack_rename, attack_aug_assign, attack_compare_dir, attack_equality_dir,
     attack_list_comp, attack_ternary, attack_operand_order, attack_empty_coll,
     attack_none_check,
@@ -54,7 +54,7 @@ def check_dependencies():
     try:
         import base_ast
     except ImportError as error:
-        raise RuntimeError('Run scripts/fetch_acw_helpers.py and install requirements-acw.txt') from error
+        raise RuntimeError('Run baselines/ACW/fetch_acw_helpers.py and install requirements-acw.txt') from error
     for name in ('transform_operations_add', 'transform_operations_mult',
                  'transform_comparison_LG', 'transform_comparison_LGE'):
         if not callable(getattr(base_ast, name, None)):

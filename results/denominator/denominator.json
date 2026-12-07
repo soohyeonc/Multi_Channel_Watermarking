@@ -1,0 +1,25 @@
+{
+ "stop_file": "p02575/s962074486",
+ "stop_bucket": "D152",
+ "problems_total": 4053,
+ "problems_scanned": 1818,
+ "files_in_range": 282104,
+ "files_total_python": 3286314,
+ "small": 113974,
+ "empty": 0,
+ "unparseable": 24447,
+ "parseable": 143683,
+ "checked_ge_200_bytes": 168130,
+ "released": 35015,
+ "released_missing_from_order": 0,
+ "released_by_status": {
+  "small": 0,
+  "empty": 0,
+  "unparseable": 0,
+  "parseable": 35015
+ },
+ "pct_released_of_parseable": 24.37,
+ "pct_released_of_checked": 20.83,
+ "pct_released_of_all_in_range": 12.41,
+ "pct_unparseable_of_checked": 14.54
+}

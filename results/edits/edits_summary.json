@@ -1,0 +1,233 @@
+{
+ "D32": {
+  "admitted": 175,
+  "canon_full": {
+   "ok": 0,
+   "n": 175,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 175,
+   "n": 175,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 175,
+   "n": 175,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 175,
+   "n": 175,
+   "acc": 100.0
+  },
+  "import_top": {
+   "ok": 175,
+   "n": 175,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 27,
+   "n": 27,
+   "acc": 100.0
+  }
+ },
+ "D40": {
+  "admitted": 193,
+  "canon_full": {
+   "ok": 0,
+   "n": 193,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 193,
+   "n": 193,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 193,
+   "n": 193,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 192,
+   "n": 193,
+   "acc": 99.5
+  },
+  "import_top": {
+   "ok": 193,
+   "n": 193,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 53,
+   "n": 53,
+   "acc": 100.0
+  }
+ },
+ "D56": {
+  "admitted": 197,
+  "canon_full": {
+   "ok": 0,
+   "n": 197,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 197,
+   "n": 197,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 197,
+   "n": 197,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 197,
+   "n": 197,
+   "acc": 100.0
+  },
+  "import_top": {
+   "ok": 197,
+   "n": 197,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 48,
+   "n": 48,
+   "acc": 100.0
+  }
+ },
+ "D88": {
+  "admitted": 248,
+  "canon_full": {
+   "ok": 0,
+   "n": 248,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 248,
+   "n": 248,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 248,
+   "n": 248,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 248,
+   "n": 248,
+   "acc": 100.0
+  },
+  "import_top": {
+   "ok": 248,
+   "n": 248,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 112,
+   "n": 112,
+   "acc": 100.0
+  }
+ },
+ "D152": {
+  "admitted": 249,
+  "canon_full": {
+   "ok": 0,
+   "n": 249,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 249,
+   "n": 249,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 249,
+   "n": 249,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 249,
+   "n": 249,
+   "acc": 100.0
+  },
+  "import_top": {
+   "ok": 249,
+   "n": 249,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 149,
+   "n": 149,
+   "acc": 100.0
+  }
+ },
+ "gpt41": {
+  "admitted": 243,
+  "canon_full": {
+   "ok": 0,
+   "n": 243,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 243,
+   "n": 243,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 243,
+   "n": 243,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 241,
+   "n": 243,
+   "acc": 99.2
+  },
+  "import_top": {
+   "ok": 243,
+   "n": 243,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 175,
+   "n": 175,
+   "acc": 100.0
+  }
+ },
+ "llama4": {
+  "admitted": 232,
+  "canon_full": {
+   "ok": 0,
+   "n": 232,
+   "acc": 0.0
+  },
+  "noncarrier_function_start": {
+   "ok": 232,
+   "n": 232,
+   "acc": 100.0
+  },
+  "noncarrier_every_function": {
+   "ok": 232,
+   "n": 232,
+   "acc": 100.0
+  },
+  "noncarrier_random": {
+   "ok": 232,
+   "n": 232,
+   "acc": 100.0
+  },
+  "import_top": {
+   "ok": 232,
+   "n": 232,
+   "acc": 100.0
+  },
+  "reorder_imports": {
+   "ok": 38,
+   "n": 38,
+   "acc": 100.0
+  }
+ }
+}

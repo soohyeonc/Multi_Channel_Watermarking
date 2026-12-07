@@ -1,0 +1,67 @@
+{
+ "selection_rule": "10 highest-ranked packages whose official Git repository has >=100 library modules that define a function or class, excluding tests, vendored and generated code (counted at HEAD on 2026-10-27)",
+ "ranking_source": "https://hugovk.github.io/top-pypi-packages/top-pypi-packages.min.json (30-day downloads)",
+ "ranking_last_update": "2026-10-01 12:40:51",
+ "libraries": {
+  "pygments": {
+   "download_rank": 12,
+   "repository": "https://github.com/pygments/pygments.git",
+   "source_prefix": "pygments/",
+   "commit": "156d85fdd18d34427fe893527e71da91dcfb0eb5"
+  },
+  "numpy": {
+   "download_rank": 23,
+   "repository": "https://github.com/numpy/numpy.git",
+   "source_prefix": "numpy/",
+   "commit": "97778935c5d8ea610f6a9a42985ddd5926ae7df7"
+  },
+  "pandas": {
+   "download_rank": 40,
+   "repository": "https://github.com/pandas-dev/pandas.git",
+   "source_prefix": "pandas/",
+   "commit": "3725db6dc7862dfc197eea2be4ee9e414bdeb33d"
+  },
+  "pip": {
+   "download_rank": 63,
+   "repository": "https://github.com/pypa/pip.git",
+   "source_prefix": "src/pip/",
+   "commit": "1000636317b856a7a8d0ae6662c3eb30c2a9bfed"
+  },
+  "pyasn1-modules": {
+   "download_rank": 84,
+   "repository": "https://github.com/pyasn1/pyasn1-modules.git",
+   "source_prefix": "pyasn1_modules/",
+   "commit": "02f9c577bcd0ad9fedfb0fd5dc598d323f7984bf"
+  },
+  "sqlalchemy": {
+   "download_rank": 87,
+   "repository": "https://github.com/sqlalchemy/sqlalchemy.git",
+   "source_prefix": "lib/sqlalchemy/",
+   "commit": "5c2970e9e5cb233ed530c274d96c73ebdbdbfc8a"
+  },
+  "scipy": {
+   "download_rank": 97,
+   "repository": "https://github.com/scipy/scipy.git",
+   "source_prefix": "scipy/",
+   "commit": "dbda90ba1f831dc7ed25de14fdd7bc8cf3b7a66f"
+  },
+  "mcp": {
+   "download_rank": 121,
+   "repository": "https://github.com/modelcontextprotocol/python-sdk.git",
+   "source_prefix": "src/mcp/",
+   "commit": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14"
+  },
+  "huggingface_hub": {
+   "download_rank": 122,
+   "repository": "https://github.com/huggingface/huggingface_hub.git",
+   "source_prefix": "src/huggingface_hub/",
+   "commit": "e83da378066d35f7d389f7764e9a62f3a31b255a"
+  },
+  "dnspython": {
+   "download_rank": 126,
+   "repository": "https://github.com/rthalley/dnspython.git",
+   "source_prefix": "dns/",
+   "commit": "9d149cb0f195596cc8d1201186721a9211eb0787"
+  }
+ }
+}
